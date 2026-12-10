@@ -94,7 +94,7 @@
       padding: 0 20px;
     }
 
-    /* BARRA SUPERIOR FIXA DE URGÊNCIA (IGUAL À REFERÊNCIA) */
+    /* BARRA SUPERIOR FIXA DE ACESSO IMEDIATO */
     .offer-topbar {
       position: sticky;
       top: 0;
@@ -102,8 +102,8 @@
       background: var(--coral);
       color: #ffffff;
       text-align: center;
-      padding: 8px 14px;
-      font-size: 0.84rem;
+      padding: 9px 14px;
+      font-size: 0.82rem;
       font-weight: 800;
       letter-spacing: 0.03em;
       box-shadow: 0 2px 10px rgba(240, 128, 116, 0.35);
@@ -111,16 +111,6 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-    }
-    .timer-pill {
-      background: #ffffff;
-      color: var(--coral-text);
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-      padding: 2px 9px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      letter-spacing: 0.02em;
     }
 
     /* BOTÃO PRINCIPAL */
@@ -150,7 +140,7 @@
       transform: translateY(-1px);
     }
 
-    /* 1. HERO EDITORIAL CREME (MODELADO NA REFERÊNCIA) */
+    /* 1. HERO EDITORIAL CREME */
     .hero {
       padding: 36px 0 44px;
       text-align: center;
@@ -227,7 +217,7 @@
       margin: 0 auto 28px;
     }
 
-    /* 2. ISSO SOA FAMILIAR PARA VOCÊ? (CARDS ROSADOS + FAIXA MENTA) */
+    /* 2. ISSO SOA FAMILIAR PARA VOCÊ? */
     .pain-list {
       max-width: 560px;
       margin: 0 auto 24px;
@@ -270,13 +260,23 @@
       box-shadow: 0 6px 18px rgba(153, 226, 210, 0.45);
     }
 
-    /* 3. CONVERSAS ESTILO WHATSAPP (PROVA SOCIAL HUMANA E TRANSPARENTE) */
+    /* 3. CONVERSAS ESTILO WHATSAPP */
+    .wa-carousel-wrap {
+      position: relative;
+      max-width: 980px;
+      margin: 0 auto;
+    }
     .wa-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
-      max-width: 900px;
-      margin: 0 auto;
+    }
+    @media (max-width: 860px) {
+      .wa-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin: 0 auto;
+      }
     }
     .wa-card {
       background: #efeae2;
@@ -307,6 +307,14 @@
       font-weight: 800;
       font-size: 0.78rem;
       flex-shrink: 0;
+    }
+    .wa-avatar img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
     }
     .wa-body {
       padding: 14px;
@@ -341,6 +349,15 @@
       align-items: center;
       gap: 8px;
     }
+    .wa-photo-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      display: block;
+      cursor: pointer;
+    }
     .wa-time {
       display: block;
       text-align: right;
@@ -355,86 +372,7 @@
       margin-top: 12px;
     }
 
-    .wa-carousel-wrap {
-      position: relative;
-      max-width: 980px;
-      margin: 0 auto;
-    }
-    .wa-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-    @media (max-width: 860px) {
-      .wa-grid {
-        grid-template-columns: 1fr;
-        max-width: 420px;
-        margin: 0 auto;
-      }
-    }
-    .wa-card.is-hidden {
-      display: none;
-    }
-    .wa-avatar img {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-    }
-    .wa-photo-thumb {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: 8px;
-      margin-bottom: 6px;
-      display: block;
-      cursor: pointer;
-    }
-    .wa-nav {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 16px;
-    }
-    .wa-btn {
-      background: #ffffff;
-      color: var(--teal-dark);
-      border: 1px solid #cbd5e1;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-    }
-    .wa-btn:hover {
-      background: #f0fdfa;
-      border-color: var(--teal);
-    }
-    .wa-dots {
-      display: flex;
-      gap: 7px;
-      align-items: center;
-    }
-    .wa-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      border: none;
-      background: #cbd5e1;
-      padding: 0;
-      cursor: pointer;
-    }
-    .wa-dot.active {
-      background: var(--teal);
-      transform: scale(1.15);
-    }
-
-
-    /* 4. CONHEÇA O KIT (CARD BRANCO ELEVADO) */
+    /* 4. CONHEÇA O KIT */
     .kit-box {
       max-width: 640px;
       margin: 0 auto;
@@ -489,7 +427,7 @@
       letter-spacing: 0.02em;
     }
 
-    /* 5. O QUE VOCÊ VAI CONQUISTAR (LISTA MENTA COM CHECK VERDE) */
+    /* 5. O QUE VOCÊ VAI CONQUISTAR */
     .achieve-list {
       max-width: 560px;
       margin: 0 auto;
@@ -525,7 +463,7 @@
       margin-top: 1px;
     }
 
-    /* 6. VITRINE DA LINHA COMPLETA + 8 MODELOS + MATERIAIS DE APOIO */
+    /* 6. VITRINE DA LINHA COMPLETA + 8 MODELOS + 4 BÔNUS GRÁTIS HOJE */
     .showcase-title {
       text-align: center;
       font-size: clamp(1.2rem, 2.5vw, 1.62rem);
@@ -538,7 +476,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
       gap: 14px;
-      margin-bottom: 24px;
+      margin-bottom: 34px;
     }
     .model-card {
       background: var(--card);
@@ -597,46 +535,89 @@
       border-radius: 999px;
     }
 
-    .extras-box {
-      background: var(--card);
-      border: 1px solid #d5e8e3;
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
+    /* CARDS DE BÔNUS EXCLUSIVOS (GRÁTIS HOJE) */
+    .bonus-header {
+      text-align: center;
+      margin-bottom: 20px;
     }
-    .extras-box h3 {
-      font-size: 1.05rem;
+    .bonus-header h3 {
+      font-size: clamp(1.12rem, 2.3vw, 1.45rem);
       font-weight: 900;
-      color: var(--teal-dark);
-      margin-bottom: 14px;
+      color: var(--navy);
+      text-transform: uppercase;
+      margin-bottom: 4px;
     }
-    .extras-grid {
+    .bonus-header p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .bonus-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-      gap: 12px 18px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      gap: 16px;
     }
-    .extra-item {
+    .bonus-card {
+      background: var(--card);
+      border: 1.5px solid #d5e8e3;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.89rem;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .extra-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #dcfce7;
-      color: var(--green-dark);
-      font-weight: 900;
-      font-size: 0.78rem;
+    .bonus-tag {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
+      gap: 6px;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #1e293b;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .bonus-card h4 {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+    .bonus-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .bonus-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .bonus-footer s {
+      color: #64748b;
+      font-weight: 700;
+    }
+    .free-pill {
+      background: var(--green);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 4px 11px;
+      border-radius: 8px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
     }
 
-    /* 7. POR DENTRO DO MATERIAL (4 PRÉVIAS REAIS A4) */
+    /* 7. POR DENTRO DO MATERIAL */
     .preview-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
@@ -676,7 +657,7 @@
       font-weight: 700;
     }
 
-    /* 8. QUEM ORGANIZOU O MATERIAL (RETRATO REDONDO IGUAL À REFERÊNCIA) */
+    /* 8. QUEM ORGANIZOU O MATERIAL */
     .creator-section {
       text-align: center;
       max-width: 600px;
@@ -711,7 +692,7 @@
       margin-bottom: 10px;
     }
 
-    /* 9. OFERTA E PREÇO */
+    /* 9. OFERTA E PREÇO COM ANCORAGEM */
     .offer-wrap {
       background: var(--cream-alt);
       border-top: 1px solid var(--border);
@@ -770,25 +751,47 @@
       background: var(--cream);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
+      padding: 18px 16px;
       text-align: center;
       margin-bottom: 18px;
     }
-    .price-label {
-      font-size: 0.84rem;
+    .price-anchor {
+      font-size: 0.88rem;
       color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .price-anchor s {
+      color: #dc2626;
       font-weight: 800;
     }
+    .price-main-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px;
+      margin: 4px 0 8px;
+    }
+    .price-prefix {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--green-dark);
+    }
     .price-value {
-      font-size: clamp(2.3rem, 5vw, 3rem);
+      font-size: clamp(2.4rem, 5.2vw, 3.1rem);
       font-weight: 900;
       color: var(--green);
-      line-height: 1.1;
-      margin: 4px 0;
+      line-height: 1;
     }
-    .price-note {
-      font-size: 0.8rem;
-      color: var(--muted);
+    .discount-pill {
+      display: inline-block;
+      background: #dcfce7;
+      color: var(--green-dark);
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
     }
     .offer-trust {
       display: flex;
@@ -917,7 +920,7 @@
       cursor: pointer;
     }
 
-    /* RESPONSIVIDADE MOBILE (320px, 360px, 375px, 390px) */
+    /* RESPONSIVIDADE MOBILE */
     @media (max-width: 680px) {
       .guarantee-card { grid-template-columns: 1fr; text-align: center; }
     }
@@ -932,13 +935,12 @@
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR DE URGÊNCIA -->
-  <div class="offer-topbar" role="region" aria-label="Oferta do dia">
-    <span>OFERTA SOMENTE HOJE:</span>
-    <span id="offerTimer" class="timer-pill">09:58</span>
+  <!-- BARRA SUPERIOR FIXA DE ACESSO IMEDIATO -->
+  <div class="offer-topbar" role="region" aria-label="Acesso imediato ao material">
+    <span>ACESSO IMEDIATO NO E-MAIL • 4 BÔNUS EXCLUSIVOS GRÁTIS HOJE</span>
   </div>
 
-  <!-- 1. HERO EDITORIAL (IGUAL À REFERÊNCIA) -->
+  <!-- 1. HERO EDITORIAL -->
   <header class="hero">
     <div class="container hero-inner">
       <h1>
@@ -961,9 +963,9 @@
 
       <a href="#oferta" class="btn-cta">QUERO OS 36 MOLDES EM A4 — R$ 27,00</a>
       <div class="cta-meta">
-        <span>Acesso imediato no e-mail</span>
+        <span>Pix ou Cartão</span>
         <span>•</span>
-        <span>Máquina doméstica</span>
+        <span>Liberação imediata no e-mail</span>
         <span>•</span>
         <span>Garantia de 7 dias</span>
       </div>
@@ -1024,7 +1026,7 @@
               <div class="wa-msg">
                 <img src="assets/image_8071c0.jpg" alt="Gatos vestidos com roupinhas estampadas feitas com molde A4" class="wa-photo-thumb" width="640" height="640" loading="lazy" decoding="async" onclick="openModal('assets/image_8071c0.jpg')" />
                 <div class="wa-photo-tag">📐 Molde A4 1:1 • Grade PP ao GG</div>
-                Com os de vocês fiz essa camisetinha sob medida e o caimento ficou certinho já na primeira costura! 😍<span class="wa-time">09:35</span>
+                Olha como ficaram as camisetinhas nos meus gatos! Com os moldes de vocês o caimento ficou certinho já na primeira costura! 😍<span class="wa-time">09:35</span>
               </div>
               <div class="wa-msg out">
                 Que alegria ver o resultado, Camila! Por isso colocamos a tabela por peso/tórax e o quadrado 5×5 cm para conferir antes de cortar. 💚<span class="wa-time">10:07 ✓✓</span>
@@ -1046,7 +1048,7 @@
               </div>
               <div class="wa-msg">
                 <img src="assets/image_8071c1.jpg" alt="Cachorrinho vestido com roupinha xadrez e gola vinho" class="wa-photo-thumb" width="640" height="480" loading="lazy" decoding="async" onclick="openModal('assets/image_8071c1.jpg')" />
-                Perfeito, imprimi em A4 aqui em casa e já cortei as primeiras peças hoje mesmo!<span class="wa-time">14:26</span>
+                Deu super certo! Costurei essa roupinha quentinha na minha reta doméstica mesmo e olha como vestiu bem nele 😍<span class="wa-time">14:26</span>
               </div>
             </div>
           </div>
@@ -1065,11 +1067,12 @@
               </div>
               <div class="wa-msg">
                 <img src="assets/image_80721d.jpg" alt="Gato preto e branco vestido com blusa listrada azul" class="wa-photo-thumb" width="640" height="800" loading="lazy" decoding="async" onclick="openModal('assets/image_80721d.jpg')" />
-                Ajudou demais para precificar os coletes e montar kits com ótimo lucro! 🙌<span class="wa-time">18:19</span>
+                Olha esse coletinho listrado que fiz pra encomenda — com a planilha já sei certinho meu custo e lucro em cada peça! 🙌<span class="wa-time">18:19</span>
               </div>
             </div>
           </div>
         </div>
+      </div>
 
       <p class="disclosure-note">* Conversas acima são demonstrações ilustrativas de dúvidas e usos reais do material.</p>
     </div>
@@ -1140,7 +1143,7 @@
     </div>
   </section>
 
-  <!-- 6. UMA LINHA COMPLETA DE PEÇAS ESPERANDO POR VOCÊ -->
+  <!-- 6. UMA LINHA COMPLETA DE PEÇAS + 4 BÔNUS GRÁTIS HOJE -->
   <section>
     <div class="container">
       <h2 class="showcase-title">UMA LINHA COMPLETA DE PEÇAS ESPERANDO POR VOCÊ</h2>
@@ -1220,26 +1223,60 @@
         </article>
       </div>
 
-      <div class="extras-box">
-        <h3>Também incluído no mesmo pacote (sem custo adicional):</h3>
-        <div class="extras-grid">
-          <div class="extra-item">
-            <span class="extra-dot">✓</span>
-            <div><strong>Planilha de Precificação &amp; Lucro:</strong> calcule tecido, aviamentos e margem antes de vender.</div>
+      <!-- 4 BÔNUS INCLUSOS GRATUITAMENTE HOJE (SOMAM R$ 100,00) -->
+      <div class="bonus-header">
+        <h3>+ 4 BÔNUS EXCLUSIVOS INCLUSOS GRATUITAMENTE HOJE</h3>
+        <p>Somados, esses materiais custariam <strong>R$ 100,00</strong> separadamente — hoje vão no seu pacote sem custo extra:</p>
+      </div>
+
+      <div class="bonus-grid">
+        <article class="bonus-card">
+          <div>
+            <span class="bonus-tag">🎁 BÔNUS 1</span>
+            <h4>💵 Planilha Automática de Precificação &amp; Lucro Pet</h4>
+            <p>Saiba exatamente quanto cobrar por cada roupa ou cama calculando custo de tecido, aviamentos, mão de obra e margem de lucro.</p>
           </div>
-          <div class="extra-item">
-            <span class="extra-dot">✓</span>
-            <div><strong>Guia de Medidas (PP ao GG):</strong> tabela por peso e porte para cães e gatos + ajuste sob medida.</div>
+          <div class="bonus-footer">
+            <span>Valor: <s>R$ 27,00</s></span>
+            <span class="free-pill">GRÁTIS HOJE</span>
           </div>
-          <div class="extra-item">
-            <span class="extra-dot">✓</span>
-            <div><strong>Guia de Tecidos &amp; Rendimento:</strong> saiba qual tecido usar e quanto comprar sem desperdício.</div>
+        </article>
+
+        <article class="bonus-card">
+          <div>
+            <span class="bonus-tag">🎁 BÔNUS 2</span>
+            <h4>🛏️ Moldes de Cama Pet Redonda &amp; Retangular (P, M e G)</h4>
+            <p>Expanda seu catálogo além das roupinhas com camas de alto ticket médio, acompanhadas de gabarito curvo 1:1 e plano de corte completo.</p>
           </div>
-          <div class="extra-item">
-            <span class="extra-dot">✓</span>
-            <div><strong>Manual de Impressão A4 (1:1):</strong> passo a passo para imprimir em casa e costurar na máquina reta.</div>
+          <div class="bonus-footer">
+            <span>Valor: <s>R$ 37,00</s></span>
+            <span class="free-pill">GRÁTIS HOJE</span>
           </div>
-        </div>
+        </article>
+
+        <article class="bonus-card">
+          <div>
+            <span class="bonus-tag">🎁 BÔNUS 3</span>
+            <h4>🧵 Guia de Tecidos, Aviamentos &amp; Rendimento</h4>
+            <p>Descubra o tecido ideal para cada modelo, quanto comprar por tamanho sem desperdício e como transformar retalhos em lucro extra.</p>
+          </div>
+          <div class="bonus-footer">
+            <span>Valor: <s>R$ 19,00</s></span>
+            <span class="free-pill">GRÁTIS HOJE</span>
+          </div>
+        </article>
+
+        <article class="bonus-card">
+          <div>
+            <span class="bonus-tag">🎁 BÔNUS 4</span>
+            <h4>📏 Guia Oficial de Medidas &amp; Grade Completa (PP ao GG)</h4>
+            <p>Tabela detalhada por raça e peso + regra de ajuste sob medida para cães de tronco longo (Salsicha) ou tórax largo (Buldogue/Pug).</p>
+          </div>
+          <div class="bonus-footer">
+            <span>Valor: <s>R$ 17,00</s></span>
+            <span class="free-pill">GRÁTIS HOJE</span>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -1314,7 +1351,7 @@
     </div>
   </section>
 
-  <!-- 8. QUEM ORGANIZOU O MATERIAL (RETRATO REDONDO IGUAL À REFERÊNCIA) -->
+  <!-- 8. QUEM ORGANIZOU O MATERIAL -->
   <section>
     <div class="container creator-section">
       <div class="creator-avatar">
@@ -1337,7 +1374,7 @@
     </div>
   </section>
 
-  <!-- 9. OFERTA E PREÇO -->
+  <!-- 9. OFERTA E PREÇO COM ANCORAGEM -->
   <section id="oferta" class="offer-wrap">
     <div class="container">
       <div class="offer-card">
@@ -1348,27 +1385,30 @@
 
         <div class="offer-body">
           <ul class="offer-list">
-            <li><span><strong>8 Modelos Graduados (36 Moldes / 103 Páginas A4)</strong></span> <span class="pill-ok">INCLUSO</span></li>
-            <li><span><strong>Planilha Automática de Precificação &amp; Lucro</strong></span> <span class="pill-ok">INCLUSO</span></li>
-            <li><span><strong>Guia Oficial de Medidas (Cães e Gatos, PP ao GG)</strong></span> <span class="pill-ok">INCLUSO</span></li>
-            <li><span><strong>Guia de Tecidos, Aviamentos &amp; Rendimento</strong></span> <span class="pill-ok">INCLUSO</span></li>
-            <li><span><strong>Manual de Impressão A4 &amp; Costura Doméstica</strong></span> <span class="pill-ok">INCLUSO</span></li>
+            <li><span><strong>8 Modelos Graduados (36 Moldes / 103 Páginas A4)</strong></span> <span class="pill-ok">R$ 55,00</span></li>
+            <li><span><strong>Bônus 1: Planilha Automática de Precificação &amp; Lucro</strong></span> <span class="pill-ok">GRÁTIS</span></li>
+            <li><span><strong>Bônus 2: Moldes de Cama Pet Redonda &amp; Retangular</strong></span> <span class="pill-ok">GRÁTIS</span></li>
+            <li><span><strong>Bônus 3: Guia de Tecidos, Aviamentos &amp; Rendimento</strong></span> <span class="pill-ok">GRÁTIS</span></li>
+            <li><span><strong>Bônus 4: Guia Oficial de Medidas (Cães e Gatos, PP ao GG)</strong></span> <span class="pill-ok">GRÁTIS</span></li>
           </ul>
 
           <div class="price-panel">
-            <div class="price-label">PAGAMENTO ÚNICO • SEM MENSALIDADE</div>
-            <div class="price-value">R$ 27,00</div>
-            <div class="price-note">Acesso digital imediato e vitalício via Pix ou Cartão</div>
+            <div class="price-anchor">Valor total real: <s>R$ 155,00</s> • Preço normal: <s>R$ 55,00</s></div>
+            <div class="price-main-row">
+              <span class="price-prefix">Por apenas</span>
+              <span class="price-value">R$ 27,00</span>
+            </div>
+            <div class="discount-pill">🔥 51% DE DESCONTO • PAGAMENTO ÚNICO</div>
           </div>
 
           <a href="https://pay.cakto.com.br/tdrek7a_1407715" data-checkout="true" class="btn-cta" style="max-width:100%;">
-            CONCLUIR COMPRA AGORA — R$ 27,00
+            CONCLUIR MINHA COMPRA AGORA — R$ 27,00
           </a>
 
           <div class="offer-trust">
             <span>Checkout seguro Cakto</span>
             <span>•</span>
-            <span>Entrega no e-mail</span>
+            <span>Pix libera os moldes na hora</span>
             <span>•</span>
             <span>Garantia de 7 dias</span>
           </div>
@@ -1424,6 +1464,13 @@
 
       <div style="text-align:center;margin-top:34px;">
         <a href="https://pay.cakto.com.br/tdrek7a_1407715" data-checkout="true" class="btn-cta">QUERO ACESSAR O KIT AGORA — R$ 27,00</a>
+        <div class="cta-meta">
+          <span>Pix ou Cartão</span>
+          <span>•</span>
+          <span>Liberação imediata no e-mail</span>
+          <span>•</span>
+          <span>Garantia de 7 dias</span>
+        </div>
       </div>
     </div>
   </section>
@@ -1444,31 +1491,6 @@
   </div>
 
   <script>
-    // Timer regressivo leve e persistente na sessão (inicia em 09:58 como na referência)
-    (function() {
-      var el = document.getElementById("offerTimer");
-      if (!el) return;
-      var key = "moda_pet_offer_end";
-      var now = Date.now();
-      var end = parseInt(sessionStorage.getItem(key) || "0", 10);
-      if (!end || end <= now) {
-        end = now + (9 * 60 + 58) * 1000;
-        try { sessionStorage.setItem(key, String(end)); } catch (e) {}
-      }
-      function tick() {
-        var diff = Math.max(0, Math.floor((end - Date.now()) / 1000));
-        var m = String(Math.floor(diff / 60)).padStart(2, "0");
-        var s = String(diff % 60).padStart(2, "0");
-        el.textContent = m + ":" + s;
-        if (diff <= 0) {
-          end = Date.now() + (9 * 60 + 58) * 1000;
-          try { sessionStorage.setItem(key, String(end)); } catch (e) {}
-        }
-      }
-      tick();
-      setInterval(tick, 1000);
-    })();
-
     // FAQ Accordion
     document.querySelectorAll('.faq-q').forEach(function(btn) {
       btn.addEventListener('click', function() {
