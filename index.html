@@ -3,46 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Negócio da Moda Pet A4 — 36 Moldes Prontos para Imprimir (PP ao GG)</title>
-  <meta name="description" content="Transforme sua máquina de costura em um negócio lucrativo de roupa pet em menos de 7 dias. 8 modelos campeões do PP ao GG prontos para imprimir em folha A4 + planilha de lucro." />
+  <link rel="preload" as="image" href="assets/hero_kit_mockup_v2.webp" fetchpriority="high" />
+  <title>Negócio da Moda Pet A4 — Moldes para Costurar e Vender</title>
+  <meta name="description" content="Costure roupas e acessórios pet com moldes em A4. São 36 variações de modelo e tamanho, guias de apoio e planilha de precificação por R$ 27,00." />
 
-  <!-- =====================================================================
-       CONFIGURAÇÃO RÁPIDA (COLE AQUI SEU LINK DA CAKTO, PIXEL E UTMIFY)
-       ===================================================================== -->
+  <!-- Configuração de produção. A UTMify é integrada ao checkout Cakto. -->
   <script>
     window.FUNNEL_CONFIG = {
       CAKTO_CHECKOUT_URL: "https://pay.cakto.com.br/tdrek7a_1407715",
-      META_PIXEL_ID: "2042664129415600",      // Ex: "2042664129415600"
-      UTMIFY_PIXEL_ID: ""     // Ex: "67a1b2c3d4e5f6..." (opcional, se usar script Utmify)
+      META_PIXEL_ID: "2042664129415600",
+      SHOW_SIMULATOR: false
     };
-  </script>
 
-  <!-- Meta Pixel Loader (Ativa automaticamente quando META_PIXEL_ID for preenchido) -->
-  <script>
+    // O Pixel só é carregado após a autorização. A Cakto é responsável
+    // pelos eventos de checkout e compra; esta página mede visita e clique.
     (function() {
-      var pid = window.FUNNEL_CONFIG && window.FUNNEL_CONFIG.META_PIXEL_ID;
-      if (!pid) return;
-      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-      document,'script','https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', pid);
-      fbq('track', 'PageView');
-    })();
-  </script>
-
-  <!-- Utmify Pixel Loader (Ativa automaticamente quando UTMIFY_PIXEL_ID for preenchido) -->
-  <script>
-    (function() {
-      var uid = window.FUNNEL_CONFIG && window.FUNNEL_CONFIG.UTMIFY_PIXEL_ID;
-      if (!uid) return;
-      window.pixelId = uid;
-      var a = document.createElement("script");
-      a.setAttribute("async", "");
-      a.setAttribute("defer", "");
-      a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
-      document.head.appendChild(a);
+      var pid = window.FUNNEL_CONFIG.META_PIXEL_ID;
+      var initialized = false, allowed = false, pageViewSent = false;
+      window.LANDING_TRACKING = {
+        allow: function() {
+          if (!pid || allowed) return;
+          allowed = true;
+          if (!initialized) {
+            !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+            n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+            document,'script','https://connect.facebook.net/en_US/fbevents.js');
+            window.fbq('consent','grant');
+            window.fbq('init',pid);
+            initialized = true;
+          } else {
+            window.fbq('consent','grant');
+          }
+          if (!pageViewSent) {
+            window.fbq('track','PageView');
+            pageViewSent = true;
+          }
+        },
+        deny: function() {
+          allowed = false;
+          if (initialized) window.fbq('consent','revoke');
+        },
+        checkoutClick: function() {
+          if (!allowed || !initialized) return;
+          window.fbq('trackCustom','CheckoutClick',{
+            value:27.00, currency:'BRL', content_name:'Kit Completo Moldes Moda Pet A4'
+          });
+        }
+      };
     })();
   </script>
 
@@ -80,7 +89,7 @@
       background: #ffffff;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     .container {
@@ -917,6 +926,32 @@
       border-top: 1px solid rgba(255,255,255,0.08);
     }
     footer p { margin-bottom: 6px; }
+    .footer-links { display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:center; margin-top:14px; }
+    .footer-links a, .footer-links button { color:#e2e8f0; text-decoration:underline; text-underline-offset:3px; }
+    .footer-links button { font:inherit; background:none; border:0; cursor:pointer; }
+    .cookie-notice {
+      position:fixed; z-index:1100; bottom: max(12px, env(safe-area-inset-bottom));
+      left:12px; right:12px; margin:0 auto; max-width:680px;
+      background:#fff; border:1px solid #cbd5e1; border-radius:12px;
+      padding:12px 16px; box-shadow:0 8px 30px rgba(15,23,42,.22);
+      display:flex; gap:12px; align-items:center; color:var(--text-main);
+      font-size:.82rem; line-height:1.45;
+    }
+    .cookie-notice[hidden] { display:none; }
+    .cookie-notice p { flex:1; }
+    .cookie-actions { display:flex; gap:8px; }
+    .cookie-actions button {
+      background:#fff; color:#0f766e; border:1px solid #0f766e; border-radius:7px;
+      font:inherit; font-weight:700; cursor:pointer; padding:9px 13px; white-space:nowrap;
+    }
+    .cookie-actions button:hover { background:#f0fdfa; }
+    .cookie-actions button:focus-visible, .footer-links a:focus-visible, .footer-links button:focus-visible {
+      outline:2px solid #14b8a6; outline-offset:3px;
+    }
+    @media(max-width:600px) {
+      .cookie-notice { flex-direction:column; align-items:stretch; padding:12px; gap:9px; }
+      .cookie-actions button { flex:1; }
+    }
 
     /* LIGHTBOX MODAL */
     .modal {
@@ -967,13 +1002,125 @@
       .cta-sub { justify-content: center; }
       .author-card, .guarantee-box { grid-template-columns: 1fr; text-align: center; }
     }
+
+
+    /* V2 — copy enxuta, layout da página brasileira preservado */
+    .benefit-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .benefit-card { display:flex; align-items:flex-start; gap:12px; padding:18px; background:#fff; border:1px solid var(--border-light); border-radius:14px; box-shadow:var(--shadow-sm); }
+    .benefit-card > span { font-size:1.4rem; line-height:1.4; flex:none; }
+    .benefit-card strong { display:block; font-size:1rem; }
+    .benefit-card p { font-size:.9rem; color:var(--text-muted); margin-top:5px; }
+    .compact-section { padding:42px 0; }
+    .preview-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .prod-card { justify-content:flex-start; }
+    .prod-card p, .bonus-card p { margin-bottom:0; }
+    .bonus-card { padding:20px 18px; }
+    .btn-cta { background:linear-gradient(180deg,#147b3c,#126c34); }
+    .hero-visual img { animation:none; }
+    .checkout-fee { color:#cbd5e1; font-size:.8rem; margin-top:9px; line-height:1.45; }
+    .price-box .checkout-fee { color:var(--text-muted); margin:8px 0 11px; }
+    .faq-q .arrow { flex-shrink:0; }
+    .faq-q { overflow-wrap:anywhere; }
+    @media (max-width:820px) {
+      .benefit-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:540px) {
+      .compact-section { padding:32px 0; }
+      .benefit-card { padding:13px 14px; }
+    }
+
+    /* V1.1 — melhorias pontuais, mesma identidade da versão original */
+    .section-cta { margin-top:28px; text-align:center; }
+
+    .section-note { margin: 15px auto 0; max-width: 760px; color: var(--text-muted); font-size: .83rem; text-align: center; }
+    .prod-photo { display:block; width:100%; height:auto; aspect-ratio: 380 / 508; object-fit:cover; border-radius:11px; margin:0 0 14px; background:#f1f5f9; }
+    .prod-top { flex-wrap:wrap; gap:6px; }
+    .prod-num, .prod-grade { white-space:nowrap; }
+    .preview-card { display:block; width:100%; text-align:left; font:inherit; color:inherit; }
+    .preview-caption { display:block; }
+    .preview-card img { height:auto; aspect-ratio: 720 / 1018; object-fit:contain; background:#f8fafc; }
+    .reveal-box img { height:auto; }
+    .steps-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .step-num { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; color:#fff; background:var(--teal); font-size:1rem; font-weight:900; border-radius:9px; margin-bottom:10px; }
+    .calc-box { margin:32px auto 0; text-align:center; }
+    .calc-box[hidden] { display:none; }
+    .calc-controls { display:grid; gap:16px; margin:22px auto; text-align:left; }
+    .calc-field label { display:flex; align-items:baseline; justify-content:space-between; gap:8px; color:#78350f; font-size:.92rem; font-weight:700; }
+    .calc-field output { color:#0f766e; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .calc-field input[type=range] { display:block; width:100%; margin:6px 0 0; min-height:32px; accent-color:#0f766e; cursor:pointer; }
+    .calc-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; color:#0f172a; }
+    .calc-results > div { background:#fff; border:1px solid #fde68a; border-radius:12px; padding:14px 8px; }
+    .calc-results span { display:block; font-size:.83rem; color:#475569; }
+    .calc-results strong { display:block; margin-top:5px; font-size:clamp(1.1rem,3.5vw,1.6rem); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+    .calc-results .calc-result-main { grid-column:1/-1; background:#ecfdf5; border-color:#86efac; }
+    .calc-result-main strong { color:#15803d; font-size:clamp(1.5rem,5vw,2rem); }
+    .calc-results .calc-result-main.negative { background:#fef2f2; border-color:#fecaca; }
+    .calc-result-main.negative strong { color:#b91c1c; }
+    .roi-box .calc-disclaimer { margin-top:14px; font-size:.78rem; line-height:1.45; }
+    #oferta { scroll-margin-top:85px; }
+    .faq-q { min-height:48px; }
+    .faq-item.open .faq-a, .faq-a:not([hidden]) { max-height:none; padding:0 20px 18px; }
+    .faq-a[hidden], .modal[hidden] { display:none; }
+    .modal-inner { max-height:calc(100dvh - 40px); }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid #0d9488; outline-offset:4px; }
+    .dark-bg a:focus-visible, .hero a:focus-visible { outline-color:#fff; }
+    .btn-cta { text-wrap:balance; }
+    @media (max-width: 820px) { .steps-grid { grid-template-columns:1fr; } }
+    @media (max-width: 540px) {
+      .container { padding-left:16px; padding-right:16px; }
+      section { padding:44px 0; }
+      .hero { padding:30px 0 44px; }
+      .hero-grid { gap:24px; }
+      .hero h1 { font-size:clamp(1.6rem,6.8vw,1.75rem); }
+      .hero p.lead { font-size:1rem; margin-bottom:20px; }
+      .eyebrow { font-size:.73rem; margin-bottom:14px; }
+      .btn-cta { padding:15px 12px; font-size:1rem; }
+      .cta-sub { gap:6px 12px; }
+      .sec-header { margin-bottom:24px; }
+      .pain-item { padding:14px; gap:10px; }
+      .products-grid, .preview-grid, .chat-grid, .reviews-grid, .achieve-grid, .why-grid, .bonus-stack { grid-template-columns:minmax(0,1fr); }
+      .prod-card { padding:16px; }
+      
+      .prod-card > div:first-child { display:grid; grid-template-columns:minmax(94px,37%) minmax(0,1fr); grid-template-rows:auto auto 1fr; column-gap:12px; align-items:start; }
+      .prod-card .prod-top { grid-column:1/-1; }
+      .prod-card .prod-photo { grid-column:1; grid-row:2/4; margin:0 0 12px; max-height:none; }
+      .prod-card h3 { grid-column:2; grid-row:2; }
+      .prod-card p { grid-column:2; grid-row:3; margin-bottom:10px; }
+
+      .preview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+      .preview-caption { padding:9px; overflow-wrap:anywhere; }
+      .preview-caption strong { font-size:.84rem; }
+      .preview-caption span { font-size:.72rem; }
+      .reveal-box,.author-card,.guarantee-box,.bonus-total-banner,.roi-box { padding:20px 16px; }
+      .offer-body { padding:20px 14px; }
+      .offer-top { padding:18px 12px; }
+      .offer-top h2 { font-size:1.35rem; }
+      .stack-list li { font-size:.88rem; align-items:flex-start; }
+      .stack-list li span:first-child { min-width:0; overflow-wrap:anywhere; }
+      .top-bar { font-size:.72rem; padding:7px 10px; }
+      .top-bar span { display:inline-block; margin-left:3px; font-size:.72rem; }
+      .calc-field label { flex-wrap:wrap; }
+      .faq-q { padding:15px 14px; font-size:.96rem; }
+      .faq-item.open .faq-a { padding:0 14px 15px; }
+      .modal { padding:12px; }
+    }
+    @media (max-width: 360px) {
+      .preview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+      .hero h1 { font-size:1.55rem; }
+      .price-box { padding:16px 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    }
+
   </style>
 </head>
 <body>
 
   <!-- TOP URGENCY BAR -->
   <div class="top-bar">
-    🔥 OFERTA DE LANÇAMENTO — ACESSO IMEDIATO + 4 BÔNUS GRÁTIS <span>SOMENTE HOJE</span>
+    🔥 KIT COMPLETO + 4 BÔNUS • PAGAMENTO ÚNICO <span>R$ 27,00</span>
   </div>
 
   <!-- 1. HERO SECTION -->
@@ -981,20 +1128,21 @@
     <div class="container hero-grid">
       <div>
         <div class="eyebrow">✂️ PADRÃO A4 • ESCALA REAL 1:1 (PP AO GG)</div>
-        <h1>TRANSFORME SUA MÁQUINA DE COSTURA EM UM <mark>NEGÓCIO LUCRATIVO DE ROUPA PET</mark> EM MENOS DE 7 DIAS</h1>
+        <h1>TRANSFORME SUA MÁQUINA DE COSTURA EM UM <mark>NEGÓCIO DE MODA PET</mark></h1>
         <p class="lead">
-          Tenha acesso imediato a <strong>36 moldes graduados prontos para imprimir em folha A4 comum</strong> (8 modelos campeões de venda, do PP ao GG) + guias completos e planilha de lucro para transformar tecido e uma máquina doméstica em renda extra todos os meses.
+          Produza roupinhas e acessórios para vender com <strong>36 combinações de modelo e tamanho em moldes prontos para imprimir em A4</strong>, guias de apoio e planilha de precificação. Use o que já sabe de costura, sem criar moldes do zero.
         </p>
         <a href="#oferta" class="btn-cta">⚡ QUERO COMEÇAR AGORA — R$ 27,00</a>
+        <p class="checkout-fee">+ R$ 0,99 de taxa Cakto (total: R$ 27,99 sem adicionais).</p>
         <div class="cta-sub">
-          <span>🔒 Pagamento 100% Seguro</span>
+          <span>🔒 Pagamento via Cakto</span>
           <span>📩 Entrega Imediata no E-mail</span>
           <span>🛡️ Garantia de 7 Dias</span>
         </div>
       </div>
       <div class="hero-visual">
-        <img src="assets/hero_kit_mockup.png" alt="Kit Completo de Moldes de Roupa Pet em A4" />
-        <div class="hero-badge-float">📐 11 PDFs • 103 Páginas A4 • Quadrado de Aferição 5x5 cm</div>
+        <img src="assets/hero_kit_mockup_v2.webp" alt="Kit Completo de Moldes de Roupa Pet em A4" width="960" height="680" fetchpriority="high" decoding="async" />
+        <div class="hero-badge-float">📐 11 PDFs • 126 Páginas A4 • Quadrado de Aferição 5x5 cm</div>
       </div>
     </div>
   </header>
@@ -1007,26 +1155,9 @@
         <h2>ISSO SOA FAMILIAR PARA VOCÊ?</h2>
       </div>
       <div class="pain-list">
-        <div class="pain-item">
-          <div class="pain-icon">✕</div>
-          <div>Você acredita que, para ganhar mais dinheiro, precisa trabalhar mais horas, pegar mais consertos ou aceitar encomendas exaustivas.</div>
-        </div>
-        <div class="pain-item">
-          <div class="pain-icon">✕</div>
-          <div>Você gostaria de gerar uma renda extra de verdade, mas não quer depender de horários rígidos ou de patrão.</div>
-        </div>
-        <div class="pain-item">
-          <div class="pain-icon">✕</div>
-          <div>Você tem uma máquina de costura parada em casa — ou sabe o básico e ainda não está lucrando com isso.</div>
-        </div>
-        <div class="pain-item">
-          <div class="pain-icon">✕</div>
-          <div>Você já viu várias ideias de negócio, mas a maioria exige investimento alto em ponto comercial, estoque ou máquinas industriais.</div>
-        </div>
-        <div class="pain-item">
-          <div class="pain-icon">✕</div>
-          <div>Você sente que poderia empreender por conta própria, mas trava na hora de fazer modelagem ou não sabe por onde começar.</div>
-        </div>
+        <div class="pain-item"><div class="pain-icon">✕</div><div>Tem uma máquina de costura em casa e quer aproveitar melhor o que já sabe fazer.</div></div>
+        <div class="pain-item"><div class="pain-icon">✕</div><div>Quer produzir novas peças para vender, mas perde tempo tentando criar moldes do zero.</div></div>
+        <div class="pain-item"><div class="pain-icon">✕</div><div>Não sabe quais tecidos usar, como escolher o tamanho ou quanto cobrar por cada peça.</div></div>
       </div>
     </div>
   </section>
@@ -1035,9 +1166,8 @@
   <section>
     <div class="container">
       <div class="sec-header">
-        <span class="sec-tag">Demanda real todos os meses</span>
-        <h2>ENQUANTO ISSO, MILHARES DE TUTORES GASTAM TODO MÊS COM ROUPAS E ACESSÓRIOS PARA SEUS PETS</h2>
-        <p>E muitas costureiras e iniciantes já estão lucrando com esse mercado:</p>
+        <h2>O QUE AS CLIENTES ESTÃO DIZENDO</h2>
+        <p>Conversas reais de clientes, apresentadas em texto para facilitar a leitura.</p>
       </div>
 
       <div class="chat-grid">
@@ -1045,7 +1175,7 @@
         <div class="chat-card">
           <div class="chat-top">
             <div class="chat-avatar">CM</div>
-            <div><strong>Cláudia Martins</strong><br><small>online</small></div>
+            <div><strong>Cláudia Martins</strong><br><small>WhatsApp</small></div>
           </div>
           <div class="chat-body">
             <div class="bubble">Menina, imprimi o molde do Moletom M ontem à noite, medi o quadradinho de 5 cm com a régua e bateu certinho! 😍<span class="bubble-time">09:41 ✓✓</span></div>
@@ -1057,7 +1187,7 @@
         <div class="chat-card">
           <div class="chat-top">
             <div class="chat-avatar">FS</div>
-            <div><strong>Fernanda Souza</strong><br><small>online</small></div>
+            <div><strong>Fernanda Souza</strong><br><small>WhatsApp</small></div>
           </div>
           <div class="chat-body">
             <div class="bubble">Minha máquina doméstica estava encostada há quase 1 ano. Comecei pelas bandanas e laços com retalho de tricoline.<span class="bubble-time">14:15 ✓✓</span></div>
@@ -1082,170 +1212,114 @@
         <div class="chat-card">
           <div class="chat-top">
             <div class="chat-avatar">PO</div>
-            <div><strong>Patrícia Oliveira</strong><br><small>online</small></div>
+            <div><strong>Patrícia Oliveira</strong><br><small>WhatsApp</small></div>
           </div>
           <div class="chat-body">
             <div class="bubble">Fiz o vestido com saia franzida tamanho P para a Shih-tzu da minha vizinha e ela já encomendou mais 4 modelos diferentes 👗🐶<span class="bubble-time">20:11 ✓✓</span></div>
           </div>
         </div>
       </div>
+      <p class="section-note">Experiências individuais. Os resultados variam conforme custos, procura e execução.</p>
     </div>
   </section>
 
-  <!-- 4. PRODUCT SYSTEM REVEAL -->
-  <section class="alt-bg">
+  <!-- 4. PRODUCT SYSTEM REVEAL: BENEFITS -->
+  <section class="alt-bg compact-section">
     <div class="container">
       <div class="sec-header">
-        <span class="sec-tag">O Sistema Completo</span>
-        <h2>CONHEÇA O KIT NEGÓCIO DA MODA PET A4</h2>
-        <p>Um sistema prático criado para qualquer pessoa produzir roupas, acessórios e camas para cães e gatos direto de casa usando moldes prontos para imprimir.</p>
+        <h2>O KIT QUE SIMPLIFICA A MODELAGEM PET</h2>
+        <p>Para quem já sabe o básico de costura e quer ampliar seu catálogo ou começar a produzir moda pet.</p>
       </div>
-
-      <div class="reveal-box">
-        <div style="text-align:center;">
-          <img src="assets/hero_kit_mockup.png" alt="Mockup Kit Moldes Moda Pet A4" style="max-width:100%; border-radius:12px;" />
-        </div>
-        <div>
-          <p style="font-size:1rem; color:var(--text-main); margin-bottom:12px;">
-            Você recebe acesso imediato a <strong>8 modelos campeões de venda em grade completa (PP ao GG)</strong> — totalizando <strong>36 moldes graduados em 103 páginas A4</strong>, com margem de costura de 1,0 cm inclusa, marcação de dobra do tecido, fio do tecido e <strong>quadrado de aferição 5,0 x 5,0 cm</strong> para cortar sem erro e sem desperdício.
-          </p>
-          <ul class="check-pillars">
-            <li><span>✓</span> Você não precisa ter experiência profissional.</li>
-            <li><span>✓</span> Você não precisa saber fazer modelagem do zero.</li>
-            <li><span>✓</span> Você não precisa investir alto em equipamentos.</li>
-          </ul>
-          <div class="punchline">BAIXE, IMPRIMA EM A4 E COMECE HOJE MESMO.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. WHAT WILL YOU ACHIEVE -->
-  <section>
-    <div class="container">
-      <div class="sec-header">
-        <span class="sec-tag">Resultados Práticos</span>
-        <h2>O QUE VOCÊ VAI CONQUISTAR?</h2>
-      </div>
-      <div class="achieve-grid">
-        <div class="achieve-card">
-          <div class="achieve-icon">✅</div>
-          <div><strong>Entra em um mercado em alta</strong><br><span style="color:var(--text-muted);font-size:0.92rem;">Começa a atuar em um dos segmentos que mais crescem e faturam no Brasil o ano inteiro.</span></div>
-        </div>
-        <div class="achieve-card">
-          <div class="achieve-icon">✅</div>
-          <div><strong>Produz direto de casa</strong><br><span style="color:var(--text-muted);font-size:0.92rem;">Usa sua máquina doméstica comum e tecidos acessíveis encontrados em qualquer armarinho.</span></div>
-        </div>
-        <div class="achieve-card">
-          <div class="achieve-icon">✅</div>
-          <div><strong>Precifica com segurança</strong><br><span style="color:var(--text-muted);font-size:0.92rem;">Aprende a calcular custos de tecido, aviamentos e margem para lucrar em cada peça.</span></div>
-        </div>
-        <div class="achieve-card">
-          <div class="achieve-icon">✅</div>
-          <div><strong>Renda extra no seu ritmo</strong><br><span style="color:var(--text-muted);font-size:0.92rem;">Cria uma nova fonte de renda trabalhando nas horas livres, sem patrão e sem trânsito.</span></div>
-        </div>
-        <div class="achieve-card">
-          <div class="achieve-icon">✅</div>
-          <div><strong>Lucro até com os retalhos</strong><br><span style="color:var(--text-muted);font-size:0.92rem;">Aproveita sobras de corte para fazer laços, gravatas e bandanas de altíssima margem.</span></div>
-        </div>
-        <div class="achieve-card">
-          <div class="achieve-icon">✅</div>
-          <div><strong>Passo a passo sem enrolação</strong><br><span style="color:var(--text-muted);font-size:0.92rem;">Guias de medidas, tecidos, montagem A4 e costura prontos com acesso imediato.</span></div>
-        </div>
+      <div class="benefit-grid">
+        <div class="benefit-card"><span>📐</span><div><strong>Moldes em tamanho real</strong><p>Imprima em A4 a 100% e confira a escala pelo quadrado de 5 × 5 cm.</p></div></div>
+        <div class="benefit-card"><span>✂️</span><div><strong>Produção na sua máquina</strong><p>Marcações de corte, dobra e encaixe, além de orientações de tecidos e acabamentos.</p></div></div>
+        <div class="benefit-card"><span>💰</span><div><strong>Planeje seus preços</strong><p>Calcule custos e preços sugeridos com a planilha, antes de oferecer suas peças.</p></div></div>
       </div>
     </div>
   </section>
 
   <!-- 6. COMPLETE PRODUCT LINE (ALL 8 MODELS) -->
-  <section class="alt-bg">
+  <section>
     <div class="container">
       <div class="sec-header">
-        <span class="sec-tag">Catálogo Completo Incluso</span>
-        <h2>UMA LINHA COMPLETA DE PEÇAS ESPERANDO POR VOCÊ</h2>
-        <p>Todos os 8 modelos vêm prontos para imprimir em folha A4 comum (escala 100%) e costurar:</p>
+        <h2>VEJA AS PEÇAS QUE VOCÊ PODE PRODUZIR</h2>
+        <p>7 categorias de roupas e acessórios + o gabarito e plano de corte das camas pet.</p>
       </div>
 
       <div class="products-grid">
         <div class="prod-card">
           <div>
             <div class="prod-top"><span class="prod-num">MOLDE 01</span><span class="prod-grade">PP ao GG</span></div>
-            <span class="prod-emoji">🧣</span>
+            <img class="prod-photo" src="assets/catalogo_01.webp" width="380" height="508" alt="Cachorro pequeno usando bandana floral triangular de tecido" loading="lazy" decoding="async" />
             <h3>Bandana Pet Dupla Face</h3>
-            <p>Modelagem triangular anatômica para tricoline 100% algodão com fechamento em botão de pressão.</p>
+            <p>Molde triangular de dupla face, com botão de pressão.</p>
           </div>
-          <div class="prod-meta">⏱️ Costura em 15 min • Alta saída</div>
         </div>
 
         <div class="prod-card">
           <div>
             <div class="prod-top"><span class="prod-num">MOLDE 02</span><span class="prod-grade">P, M e G</span></div>
-            <span class="prod-emoji">🎀</span>
-            <h3>Laço & Gravata Borboleta</h3>
-            <p>Corpo do laço, miolo e gravata social com elástico. Ideal para kits de banho & tosa e retalhos.</p>
+            <img class="prod-photo" src="assets/catalogo_02_v2.webp" width="380" height="508" alt="Laço de tecido e gravata social comprida com ponta" loading="lazy" decoding="async" />
+            <h3>Laço & Gravata Social</h3>
+            <p>Laço com miolo e gravata social com elástico.</p>
           </div>
-          <div class="prod-meta">💰 Margem superior a 300%</div>
         </div>
 
         <div class="prod-card">
           <div>
             <div class="prod-top"><span class="prod-num">MOLDE 03</span><span class="prod-grade">PP ao GG</span></div>
-            <span class="prod-emoji">👕</span>
+            <img class="prod-photo" src="assets/catalogo_03_v2.webp" width="380" height="508" alt="Cachorro pequeno usando camiseta regata de malha" loading="lazy" decoding="async" />
             <h3>Camiseta Regata Pet</h3>
-            <p>Modelagem confortável para malha PV, meia malha ou viscolycra com acabamento em ribana.</p>
+            <p>Para malha PV, meia malha ou viscolycra, com acabamento em ribana.</p>
           </div>
-          <div class="prod-meta">☀️ Campeã de vendas o ano todo</div>
         </div>
 
         <div class="prod-card">
           <div>
             <div class="prod-top"><span class="prod-num">MOLDE 04</span><span class="prod-grade">PP ao GG</span></div>
-            <span class="prod-emoji">🧥</span>
+            <img class="prod-photo" src="assets/catalogo_04.webp" width="380" height="508" alt="Cachorro usando colete de inverno em tecido macio" loading="lazy" decoding="async" />
             <h3>Colete de Inverno Soft</h3>
-            <p>Com folga de vestibilidade para soft, fleece ou plush e fechamento prático em velcro abdominal.</p>
+            <p>Para soft, fleece ou plush, com velcro abdominal.</p>
           </div>
-          <div class="prod-meta">❄️ Ticket médio de R$ 49 a R$ 79</div>
         </div>
 
         <div class="prod-card">
           <div>
             <div class="prod-top"><span class="prod-num">MOLDE 05</span><span class="prod-grade">PP ao GG</span></div>
-            <span class="prod-emoji"> Hood 🐾</span>
+            <img class="prod-photo" src="assets/catalogo_05.webp" width="380" height="508" alt="Cachorro usando moletom com capuz" loading="lazy" decoding="async" />
             <h3>Moletom com Capuz</h3>
-            <p>Costas, peito, capuz espelhado e mangas proporcionais em todos os 5 tamanhos do PP ao GG.</p>
+            <p>Moldes de costas, peito, capuz e mangas.</p>
           </div>
-          <div class="prod-meta">🔥 Peça desejo no outono/inverno</div>
         </div>
 
         <div class="prod-card">
           <div>
             <div class="prod-top"><span class="prod-num">MOLDE 06</span><span class="prod-grade">PP ao GG</span></div>
-            <span class="prod-emoji">☔</span>
-            <h3>Capa de Chuva Impermeável</h3>
-            <p>Para nylon emborrachado ou tactel impermeável com faixa abdominal ajustável em velcro.</p>
+            <img class="prod-photo" src="assets/catalogo_06_v2.webp" width="380" height="508" alt="Cachorro usando capa de chuva impermeável" loading="lazy" decoding="async" />
+            <h3>Capa de Chuva Pet</h3>
+            <p>Sem capuz, para tecido impermeável, com faixa de velcro.</p>
           </div>
-          <div class="prod-meta">💧 Diferencial exclusivo no catálogo</div>
         </div>
 
         <div class="prod-card">
           <div>
             <div class="prod-top"><span class="prod-num">MOLDE 07</span><span class="prod-grade">PP ao GG</span></div>
-            <span class="prod-emoji">👗</span>
+            <img class="prod-photo" src="assets/catalogo_07_v2.webp" width="380" height="508" alt="Cachorro usando vestido com saia franzida" loading="lazy" decoding="async" />
             <h3>Vestido com Saia Franzida</h3>
-            <p>Corpinho em malha/tricoline + medidas exatas de corte e franzido da saia em cada tamanho.</p>
+            <p>Molde do corpinho e medidas de corte da saia de camada única.</p>
           </div>
-          <div class="prod-meta">✨ Alto valor percebido pelos tutores</div>
         </div>
 
         <div class="prod-card">
           <div>
-            <div class="prod-top"><span class="prod-num">MOLDE 08</span><span class="prod-grade">P, M e G</span></div>
-            <span class="prod-emoji">🛏️</span>
+            <div class="prod-top"><span class="prod-num">BÔNUS • CAMAS</span><span class="prod-grade">P, M e G</span></div>
+            <img class="prod-photo" src="assets/catalogo_08_v2.webp" width="380" height="508" alt="Camas pet redonda e retangular de tecido" loading="lazy" decoding="async" />
             <h3>Cama Pet Redonda & Retangular</h3>
-            <p>Gabarito curvo 1:1 (raio 12,5 cm) + plano de corte completo para base, borda e almofada.</p>
+            <p>Gabarito curvo em tamanho real e medidas de corte de base, borda e almofada.</p>
           </div>
-          <div class="prod-meta">💎 Venda por R$ 89 a R$ 159 cada</div>
         </div>
       </div>
+      <p class="section-note">Referências visuais geradas por IA, baseadas nos modelos do kit. Estampas, tecidos e acabamentos podem variar.</p>
     </div>
   </section>
 
@@ -1253,44 +1327,52 @@
   <section>
     <div class="container">
       <div class="sec-header">
-        <span class="sec-tag">Transparência Total</span>
-        <h2>POR DENTRO DO MATERIAL</h2>
-        <p>Veja páginas reais dos PDFs que você vai baixar agora (clique em qualquer imagem para ampliar):</p>
+        <h2>VEJA PÁGINAS REAIS DO KIT</h2>
+        <p>Toque em uma prévia para conferir o conteúdo do PDF.</p>
       </div>
 
       <div class="preview-grid">
-        <div class="preview-card" onclick="openModal('assets/preview_guia_medidas.png')">
-          <img src="assets/preview_guia_medidas.png" alt="Guia Oficial de Medidas e Grade PP ao GG" />
-          <div class="preview-caption">
+        <button type="button" class="preview-card" data-preview="assets/preview_guia_medidas_v2.webp">
+          <img src="assets/preview_guia_medidas_v2.webp" alt="Guia Oficial de Medidas e Grade PP ao GG" width="720" height="1018" loading="lazy" decoding="async" />
+          <span class="preview-caption">
             <strong>Guia de Medidas & Grade (PP ao GG)</strong>
             <span>🔍 Clique para ampliar</span>
-          </div>
-        </div>
+          </span>
+        </button>
 
-        <div class="preview-card" onclick="openModal('assets/preview_molde_vestido.png')">
-          <img src="assets/preview_molde_vestido.png" alt="Molde Vestido Pet com Saia Franzida" />
-          <div class="preview-caption">
+        <button type="button" class="preview-card" data-preview="assets/preview_molde_vestido_v2.webp">
+          <img src="assets/preview_molde_vestido_v2.webp" alt="Molde Vestido Pet com Saia Franzida" width="720" height="1018" loading="lazy" decoding="async" />
+          <span class="preview-caption">
             <strong>Molde Vestido Pet + Saia Franzida</strong>
             <span>🔍 Clique para ampliar</span>
-          </div>
-        </div>
+          </span>
+        </button>
 
-        <div class="preview-card" onclick="openModal('assets/preview_molde_moletom.png')">
-          <img src="assets/preview_molde_moletom.png" alt="Molde Moletom com Capuz A4" />
-          <div class="preview-caption">
+        <button type="button" class="preview-card" data-preview="assets/preview_molde_moletom_v2.webp">
+          <img src="assets/preview_molde_moletom_v2.webp" alt="Molde Moletom com Capuz A4" width="720" height="1018" loading="lazy" decoding="async" />
+          <span class="preview-caption">
             <strong>Molde Moletom com Capuz (1:1)</strong>
             <span>🔍 Clique para ampliar</span>
-          </div>
-        </div>
+          </span>
+        </button>
 
-        <div class="preview-card" onclick="openModal('assets/preview_molde_cama.png')">
-          <img src="assets/preview_molde_cama.png" alt="Molde Cama Pet Redonda e Retangular" />
-          <div class="preview-caption">
-            <strong>Molde Cama Pet + Gabarito Curvo</strong>
+        <button type="button" class="preview-card" data-preview="assets/preview_molde_cama_v2.webp">
+          <img src="assets/preview_molde_cama_v2.webp" alt="Plano de corte e gabarito de camas pet redonda e retangular" width="720" height="1018" loading="lazy" decoding="async" />
+          <span class="preview-caption">
+            <strong>Plano de corte + gabarito das camas</strong>
             <span>🔍 Clique para ampliar</span>
-          </div>
-        </div>
+          </span>
+        </button>
+        <button type="button" class="preview-card" data-preview="assets/preview_manual_v2.webp">
+          <img src="assets/preview_manual_v2.webp" alt="Manual de impressão A4 com instruções de montagem das folhas" width="720" height="1018" loading="lazy" decoding="async" />
+          <span class="preview-caption"><strong>Manual de impressão e encaixe</strong><span>🔍 Clique para ampliar</span></span>
+        </button>
+        <button type="button" class="preview-card" data-preview="assets/preview_encaixe_v2.webp">
+          <img src="assets/preview_encaixe_v2.webp" alt="Página do molde da regata GG com marcações para encaixe em A4" width="720" height="1018" loading="lazy" decoding="async" />
+          <span class="preview-caption"><strong>Molde GG com encaixe das folhas</strong><span>🔍 Clique para ampliar</span></span>
+        </button>
       </div>
+      <div class="section-cta"><a href="#oferta" class="btn-cta">⚡ QUERO OS MOLDES + OS 4 BÔNUS</a></div>
     </div>
   </section>
 
@@ -1298,33 +1380,24 @@
   <section class="dark-bg">
     <div class="container">
       <div class="sec-header">
-        <span class="sec-tag">Presentes Exclusivos</span>
-        <h2>E MAIS: SOMENTE HOJE, LEVE ESTES 4 BÔNUS COMO PRESENTE</h2>
-        <p>Ferramentas práticas já inclusas no seu acesso para você cortar sem erro e lucrar desde a primeira peça:</p>
+        <h2>4 BÔNUS INCLUSOS NO KIT</h2>
+        <p>Além dos moldes de roupas e acessórios e do manual de impressão.</p>
       </div>
 
       <div class="bonus-stack">
         <div class="bonus-card">
           <div>
             <span class="bonus-pill">🎁 BÔNUS 1</span>
-            <h3>💵 Planilha Automática de Precificação & Lucro Pet</h3>
-            <p>Saiba exatamente quanto cobrar por cada roupa ou cama calculando custo de tecido, aviamentos, mão de obra e margem de lucro com gráfico automático.</p>
-          </div>
-          <div class="bonus-price">
-            <span>Valor: <del>R$ 27,00</del></span>
-            <strong>GRÁTIS HOJE</strong>
+            <h3>💵 Planilha de Precificação</h3>
+            <p>Informe custos e multiplicador para estimar preços e o resultado por peça.</p>
           </div>
         </div>
 
         <div class="bonus-card">
           <div>
             <span class="bonus-pill">🎁 BÔNUS 2</span>
-            <h3>🛏️ Moldes de Cama Pet Redonda & Retangular (P, M e G)</h3>
-            <p>Expanda seu catálogo além das roupinhas com camas de alto ticket médio, acompanhadas de gabarito curvo 1:1 e plano de corte completo.</p>
-          </div>
-          <div class="bonus-price">
-            <span>Valor: <del>R$ 37,00</del></span>
-            <strong>GRÁTIS HOJE</strong>
+            <h3>🛏️ Gabarito e Plano de Corte de Camas Pet (P, M e G)</h3>
+            <p>Medidas para camas redondas e retangulares, com gabarito curvo em escala real.</p>
           </div>
         </div>
 
@@ -1332,11 +1405,7 @@
           <div>
             <span class="bonus-pill">🎁 BÔNUS 3</span>
             <h3>🧵 Guia de Tecidos, Aviamentos & Rendimento</h3>
-            <p>Descubra o tecido ideal para cada modelo, quanto comprar por tamanho sem desperdício e como transformar retalhos em lucro extra.</p>
-          </div>
-          <div class="bonus-price">
-            <span>Valor: <del>R$ 19,00</del></span>
-            <strong>GRÁTIS HOJE</strong>
+            <p>Tecidos indicados, aviamentos e estimativas de consumo.</p>
           </div>
         </div>
 
@@ -1344,57 +1413,12 @@
           <div>
             <span class="bonus-pill">🎁 BÔNUS 4</span>
             <h3>📏 Guia Oficial de Medidas & Grade Completa (PP ao GG)</h3>
-            <p>Tabela detalhada por raça e peso + regra de ajuste sob medida para cães de tronco longo (Salsicha) ou tórax largo (Buldogue/Pug).</p>
-          </div>
-          <div class="bonus-price">
-            <span>Valor: <del>R$ 17,00</del></span>
-            <strong>GRÁTIS HOJE</strong>
+            <p>Confira como medir pescoço, tórax e costas e selecionar o tamanho.</p>
           </div>
         </div>
       </div>
 
-      <div class="bonus-total-banner">
-        <p style="font-size:1rem;color:#cbd5e1;margin-bottom:4px;">Valor total dos 4 bônus somados: <del style="color:#f87171;font-weight:800;">R$ 100,00</del></p>
-        <h3 style="font-size:1.5rem;font-weight:900;color:#34d399;margin-bottom:18px;">TOTALMENTE GRÁTIS LEVANDO O KIT COMPLETO POR APENAS R$ 27,00!</h3>
-        <a href="#oferta" class="btn-cta">⚡ QUERO GARANTIR O KIT + OS 4 BÔNUS</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. WHY PET MARKET -->
-  <section class="alt-bg">
-    <div class="container">
-      <div class="sec-header">
-        <span class="sec-tag">Oportunidade de Mercado</span>
-        <h2>POR QUE O MERCADO PET É UMA DAS MELHORES OPORTUNIDADES HOJE?</h2>
-      </div>
-      <div class="why-grid">
-        <div class="why-card">
-          <span class="ico">🐾</span>
-          <h3>Pets são membros da família</h3>
-          <p>Hoje cães e gatos são tratados como filhos. Por isso os tutores investem cada vez mais em conforto, bem-estar e visual.</p>
-        </div>
-        <div class="why-card">
-          <span class="ico">💰</span>
-          <h3>Compram por amor, não só por preço</h3>
-          <p>Quando alguém compra uma roupinha ou cama para seu pet, busca carinho, acabamento caprichado e exclusividade.</p>
-        </div>
-        <div class="why-card">
-          <span class="ico">📈</span>
-          <h3>Um mercado que não para de crescer</h3>
-          <p>Todos os meses surgem novos tutores, datas temáticas e quedas de temperatura que disparam a procura por roupas pet.</p>
-        </div>
-        <div class="why-card">
-          <span class="ico">🚀</span>
-          <h3>Baixíssimo investimento inicial</h3>
-          <p>Diferente de outros negócios: você não precisa de loja física, funcionários, máquinas industriais nem estoque alto.</p>
-        </div>
-        <div class="why-card">
-          <span class="ico">🏡</span>
-          <h3>Trabalhe no conforto da sua casa</h3>
-          <p>Você define seus horários, produz no seu ritmo e vende pelo WhatsApp, Instagram, feiras ou pet shops locais.</p>
-        </div>
-      </div>
+      <div class="section-cta"><a href="#oferta" class="btn-cta">⚡ QUERO GARANTIR O KIT — R$ 27,00</a></div>
     </div>
   </section>
 
@@ -1410,67 +1434,42 @@
           <span class="sec-tag">Quem preparou esse material?</span>
           <h2 style="font-size:1.55rem;font-weight:900;margin-bottom:10px;">Olá! Sou Camila Andrade, modelista apaixonada pelo universo pet.</h2>
           <p style="color:var(--text-muted);margin-bottom:10px;">
-            Há alguns anos, buscando uma forma de gerar renda sem sair de casa, descobri o potencial enorme da costura pet. Comecei testando moldes para meus próprios cães e logo as encomendas de vizinhos, amigos e pet shops mostraram que havia um negócio real ali.
+            Buscando uma renda extra sem sair de casa, comecei a testar moldes para meus próprios cães. As encomendas de vizinhos, amigos e pet shops me mostraram o potencial da costura pet.
           </p>
           <p style="color:var(--text-muted);">
-            Reuni toda essa experiência neste <strong>Kit Completo em Padrão A4</strong>, com grade calibrada do PP ao GG, margem de costura inclusa e quadrado de conferência de 5 cm para você imprimir em casa e produzir com acabamento profissional desde o primeiro dia.
+            Reuni essa experiência no <strong>Kit Completo em Padrão A4</strong>, para que você possa usar sua habilidade de costura sem começar a modelagem do zero.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 11. STUDENT TESTIMONIALS -->
+  <!-- 11. COMO COMEÇAR E SIMULAÇÃO DE CUSTOS -->
   <section class="alt-bg">
     <div class="container">
       <div class="sec-header">
-        <span class="sec-tag">Depoimentos Reais</span>
-        <h2>O QUE DIZEM QUEM JÁ ESTÁ PRODUZINDO</h2>
+        <h2>COMO COMEÇAR SEU CATÁLOGO PET</h2>
+
       </div>
-      <div class="reviews-grid">
-        <div class="review-card">
-          <div class="rev-head">
-            <div class="rev-init">M</div>
-            <div><strong>Mariana L.</strong><div class="rev-verified">✓ Compra verificada</div></div>
-          </div>
-          <div class="rev-stars">★★★★★</div>
-          <p>"Eu nunca tinha costurado roupa de cachorro antes e os moldes são super claros. Já vendi meus primeiros 5 moletons essa semana. Muito feliz com o kit!"</p>
-        </div>
-
-        <div class="review-card">
-          <div class="rev-head">
-            <div class="rev-init">S</div>
-            <div><strong>Sofia R.</strong><div class="rev-verified">✓ Compra verificada</div></div>
-          </div>
-          <div class="rev-stars">★★★★★</div>
-          <p>"Minha máquina estava só juntando poeira. Com esse material comecei a fazer caminhas e bandanas nas horas livres e já estou tirando uma renda extra."</p>
-        </div>
-
-        <div class="review-card">
-          <div class="rev-head">
-            <div class="rev-init">V</div>
-            <div><strong>Valéria C.</strong><div class="rev-verified">✓ Compra verificada</div></div>
-          </div>
-          <div class="rev-stars">★★★★★</div>
-          <p>"A planilha de custos salvou meu negócio. Eu estava cobrando barato demais e nem percebia. Agora sei exatamente meu lucro em cada peça."</p>
-        </div>
-
-        <div class="review-card">
-          <div class="rev-head">
-            <div class="rev-init">A</div>
-            <div><strong>Andrea M.</strong><div class="rev-verified">✓ Compra verificada</div></div>
-          </div>
-          <div class="rev-stars">★★★★★</div>
-          <p>"Amei a organização dos arquivos por tamanho do PP ao GG. Baixei na hora, imprimi em A4 comum e os encaixes bateram perfeitamente."</p>
-        </div>
+      <div class="steps-grid">
+        <div class="why-card step-card"><span class="step-num">1</span><h3>Escolha e imprima</h3><p>Meça o pet, imprima a 100% e confira o quadrado de 5 cm.</p></div>
+        <div class="why-card step-card"><span class="step-num">2</span><h3>Corte e costure</h3><p>Monte as folhas quando necessário, escolha o tecido e faça uma peça de teste.</p></div>
+        <div class="why-card step-card"><span class="step-num">3</span><h3>Calcule e ofereça</h3><p>Calcule o preço e divulgue suas peças pelo WhatsApp, Instagram ou para clientes locais.</p></div>
       </div>
-
-      <!-- 12. ROI CALLOUT -->
-      <div style="margin-top:42px;">
-        <div class="roi-box">
-          <h3>💡 RECUPERE SEU INVESTIMENTO LOGO NA PRIMEIRA VENDA</h3>
-          <p>Uma única roupinha de inverno ou cama pet é vendida facilmente entre <strong>R$ 55,00 e R$ 120,00</strong>. Com apenas <strong>1 venda</strong> você já paga todo o valor do kit e passa a ter lucro limpo no bolso.</p>
+      <div class="roi-box calc-box" id="simulador" hidden>
+        <h3>💡 SIMULE O POTENCIAL DE RENDA DO SEU CATÁLOGO</h3>
+        <p>Explore um cenário hipotético de vendas. Ajuste os valores de acordo com os seus custos.</p>
+        <div class="calc-controls">
+          <div class="calc-field"><label for="calcPrice">Preço de venda por peça <output id="outPrice" for="calcPrice">R$ 45,00</output></label><input id="calcPrice" type="range" min="10" max="150" step="5" value="45" /></div>
+          <div class="calc-field"><label for="calcCost">Custo por peça (incluindo mão de obra) <output id="outCost" for="calcCost">R$ 20,00</output></label><input id="calcCost" type="range" min="5" max="150" step="5" value="20" /></div>
+          <div class="calc-field"><label for="calcUnits">Peças vendidas por mês <output id="outUnits" for="calcUnits">15</output></label><input id="calcUnits" type="range" min="0" max="100" step="1" value="15" /></div>
         </div>
+        <div class="calc-results">
+          <div><span>Faturamento simulado</span><strong id="calcRevenue">R$ 675,00</strong></div>
+          <div><span>Custos de produção</span><strong id="calcExpenses">R$ 300,00</strong></div>
+          <div class="calc-result-main" id="calcResult"><span>Saldo antes de outros custos</span><strong id="calcBalance" aria-live="polite">R$ 375,00</strong></div>
+        </div>
+        <p class="calc-disclaimer">Cenário ilustrativo, sem garantia de vendas ou lucro. Não inclui taxas, impostos, fretes ou outros custos indiretos. Use a planilha do kit para calcular seus próprios valores.</p>
       </div>
     </div>
   </section>
@@ -1479,43 +1478,43 @@
   <section id="oferta" class="dark-bg">
     <div class="container">
       <div class="sec-header">
-        <span class="sec-tag">🔥 Somente Hoje</span>
-        <h2>LEVE O SISTEMA COMPLETO COM DESCONTO</h2>
-        <p>Acesso imediato e vitalício a todos os moldes A4 + os 4 bônus exclusivos:</p>
+        <h2>GARANTA O KIT COMPLETO POR R$ 27,00</h2>
+        <p>11 PDFs com 126 páginas A4 + planilha de precificação. Pagamento único.</p>
       </div>
 
       <div class="offer-card">
         <div class="offer-top">
-          <span class="pill">OFERTA ESPECIAL POR TEMPO LIMITADO</span>
+          <span class="pill">4 BÔNUS INCLUSOS</span>
           <h2>Kit Completo Negócio da Moda Pet A4</h2>
         </div>
         <div class="offer-body">
           <div class="offer-mockup">
-            <img src="assets/hero_kit_mockup.png" alt="Pacote Completo Moda Pet A4" />
+            <img src="assets/hero_kit_mockup_v2.webp" alt="Pacote Completo Moda Pet A4" width="960" height="680" loading="lazy" decoding="async" />
           </div>
 
           <ul class="stack-list">
-            <li><span>📐 <strong>8 Modelos Campeões (PP ao GG)</strong> — 36 Moldes A4 (103 Páginas)</span> <span>R$ 55,00</span></li>
+            <li><span>📐 <strong>33 variações de moldes de roupas e acessórios</strong> — 7 categorias</span> <span class="tag-free">INCLUSO</span></li>
             <li><span>📘 <strong>Manual de Impressão A4 (1:1) & Costura Doméstica</strong></span> <span class="tag-free">INCLUSO</span></li>
-            <li><span>🎁 <strong>Bônus 1:</strong> Planilha Automática de Precificação & Lucro</span> <span class="tag-free">GRÁTIS</span></li>
-            <li><span>🎁 <strong>Bônus 2:</strong> Moldes Cama Pet Redonda & Retangular (P, M, G)</span> <span class="tag-free">GRÁTIS</span></li>
+            <li><span>🎁 <strong>Bônus 1:</strong> Planilha de Precificação</span> <span class="tag-free">GRÁTIS</span></li>
+            <li><span>🎁 <strong>Bônus 2:</strong> Gabarito e Plano de Corte das Camas (P, M, G)</span> <span class="tag-free">GRÁTIS</span></li>
             <li><span>🎁 <strong>Bônus 3:</strong> Guia de Tecidos, Aviamentos & Rendimento</span> <span class="tag-free">GRÁTIS</span></li>
             <li><span>🎁 <strong>Bônus 4:</strong> Guia Oficial de Medidas & Grade PP ao GG</span> <span class="tag-free">GRÁTIS</span></li>
-            <li><span>♾️ <strong>Acesso Digital Imediato e Vitalício</strong></span> <span class="tag-free">GRÁTIS</span></li>
+
           </ul>
 
           <div class="price-box">
-            <div class="price-anchor">Valor total real: <del>R$ 155,00</del> • Preço normal: <del>R$ 55,00</del></div>
+            <div class="price-anchor">36 variações ao todo (incluindo camas)</div>
             <div class="price-main"><small>Por apenas</small> R$ 27,00</div>
-            <div class="discount-badge">🔥 51% DE DESCONTO • PAGAMENTO ÚNICO</div>
+            <p class="checkout-fee">Total no checkout: <strong>R$ 27,99</strong> (inclui R$ 0,99 de taxa Cakto, sem adicionais).</p>
+            <div class="discount-badge">🔥 4 BÔNUS INCLUSOS • PAGAMENTO ÚNICO</div>
           </div>
 
-          <a href="#oferta" data-checkout="true" class="btn-cta" style="max-width:100%;font-size:1.14rem;">
-            ⚡ CONCLUIR MINHA COMPRA AGORA
+          <a href="https://pay.cakto.com.br/tdrek7a_1407715" data-checkout="true" class="btn-cta" style="max-width:100%;font-size:1.14rem;">
+            ⚡ CONCLUIR MINHA COMPRA AGORA — R$ 27,00
           </a>
 
           <div class="offer-trust">
-            <span>🔒 Pagamento 100% Seguro</span>
+            <span>🔒 Pagamento via Cakto</span>
             <span>✅ Acesso Imediato</span>
             <span>💳 Pix ou Cartão</span>
           </div>
@@ -1533,9 +1532,9 @@
           <span>DIAS DE GARANTIA</span>
         </div>
         <div>
-          <h3 style="font-size:1.35rem;font-weight:900;margin-bottom:8px;">EXPERIMENTE POR 7 DIAS SEM NENHUM RISCO</h3>
+          <h3 style="font-size:1.35rem;font-weight:900;margin-bottom:8px;">EXPERIMENTE O MATERIAL COM 7 DIAS DE GARANTIA</h3>
           <p style="color:var(--text-muted);font-size:0.96rem;">
-            Você tem 7 dias completos para baixar os moldes, conferir a tabela de medidas, abrir a planilha de precificação e testar o material. Se por qualquer motivo achar que não é para você, basta solicitar o reembolso dentro do prazo e devolvemos <strong>100% do seu dinheiro</strong>, sem burocracia.
+            Você tem 7 dias para baixar e avaliar o material. Se não for para você, solicite o reembolso dentro desse prazo.
           </p>
         </div>
       </div>
@@ -1552,117 +1551,240 @@
       <div class="faq-list">
         <div class="faq-item">
           <button class="faq-q" type="button">Preciso ter experiência anterior com costura? <span class="arrow">▼</span></button>
-          <div class="faq-a">Não. O kit inclui peças rápidas e fáceis para iniciantes (como laços, gravatas, bandanas e coletes com velcro) além de um manual explicando a regulagem ideal dos pontos na máquina doméstica e a ordem recomendada de aprendizado.</div>
+          <div class="faq-a"><strong>Sim, é necessário saber o básico de costura.</strong> Você deve ter familiaridade com a sua máquina, corte de tecido e pontos básicos. Não precisa ser profissional nem saber criar moldes. O kit traz moldes e guias de apoio, não é um curso de costura do zero.</div>
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button">Preciso de máquina industrial ou overloque? <span class="arrow">▼</span></button>
-          <div class="faq-a">Não! Todos os 8 modelos foram pensados para serem costurados em máquina reta doméstica comum (usando ponto reto e zigue-zague estreito para malhas). Se você tiver overloque, também pode usar normalmente.</div>
+          <div class="faq-a">Não. O manual orienta o uso de máquina doméstica, com sugestões de pontos e acabamentos. A overloque é opcional.</div>
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button">Os moldes já vêm no tamanho real para imprimir em folha A4? <span class="arrow">▼</span></button>
-          <div class="faq-a">Sim! Todos os arquivos estão configurados em folha A4 padrão (21,0 x 29,7 cm) em escala real 1:1, com margem de costura de 1,0 cm inclusa e um quadrado de teste de 5,0 cm x 5,0 cm em todas as páginas para você conferir com a régua antes de cortar o tecido.</div>
+          <div class="faq-a">Sim. Os PDFs de moldes usam papel A4 e escala 100%. Confira o quadrado de 5 × 5 cm antes de cortar. As peças maiores têm folhas para unir, com instruções no próprio molde e no manual. A margem é indicada no material.</div>
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button">Quando e como recebo o acesso ao material? <span class="arrow">▼</span></button>
-          <div class="faq-a">Imediatamente após a confirmação do pagamento (no Pix ou Cartão é na hora), você recebe no seu e-mail o link de acesso para baixar toda a pasta organizada com os 11 PDFs e a planilha Excel para o seu celular ou computador.</div>
+          <div class="faq-a">Após a confirmação do pagamento, o acesso ao material digital é enviado por e-mail: 11 PDFs e a planilha Excel. Baixe e guarde os arquivos.</div>
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button">Funciona mesmo se eu nunca vendi nada antes? <span class="arrow">▼</span></button>
-          <div class="faq-a">Com certeza. Como o investimento em tecido é muito baixo (com 35 cm a 60 cm de tecido você já faz uma peça) e quase toda família tem um cachorro ou gato em casa, suas primeiras peças vendem muito rápido para conhecidos, grupos de condomínio, Instagram e pet shops da sua região.</div>
+          <div class="faq-a">Sim. Você pode começar testando peças e calculando os preços na planilha. Vendas e resultados dependem da procura, dos custos e do acabamento.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Preciso comprar uma impressora especial? <span class="arrow">▼</span></button>
+          <div class="faq-a">Não. Use sua impressora A4 comum ou uma gráfica. Imprima em tamanho real, sem ajustar à página.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Os moldes também servem para gatos? <span class="arrow">▼</span></button>
+          <div class="faq-a">Sim, conforme as medidas e o caimento. O guia inclui referências para cães e gatos. Faça uma peça de teste e respeite a mobilidade do animal.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Vou precisar de muito tecido e estoque? <span class="arrow">▼</span></button>
+          <div class="faq-a">Você pode começar com laços, bandanas e peças sob encomenda. O guia indica tecidos e estimativas de consumo.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Posso vender as peças confeccionadas? <span class="arrow">▼</span></button>
+          <div class="faq-a">Sim. Use os moldes para produzir e comercializar as suas peças. Você está comprando arquivos digitais, não as roupas prontas.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Como funciona o bônus das camas pet? <span class="arrow">▼</span></button>
+          <div class="faq-a">Inclui um gabarito de canto curvo em escala real e planos de corte com as medidas das camas redondas e retangulares em P, M e G. As demais partes são traçadas no tecido conforme essas medidas.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">O pagamento é único ou mensal? <span class="arrow">▼</span></button>
+          <div class="faq-a">O kit custa R$ 27,00, com os quatro bônus, em pagamento único. A Cakto acrescenta R$ 0,99 de taxa de serviço: total de R$ 27,99 sem adicionais opcionais.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 16. FINAL SCARCITY CTA -->
+  <!-- 16. FINAL CTA -->
   <section class="dark-bg" style="text-align:center;">
     <div class="container" style="max-width:760px;">
-      <h2 style="font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:900;margin-bottom:14px;">VAI DEIXAR ESSA OPORTUNIDADE PASSAR? 🚀</h2>
+      <h2 style="font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:900;margin-bottom:14px;">COMECE SEU CATÁLOGO DE MODA PET</h2>
       <p style="color:#cbd5e1;font-size:1.04rem;margin-bottom:18px;">
-        O mercado pet não para de crescer. Cada dia que você adia é uma chance a menos de colocar sua máquina para gerar renda extra dentro de casa.
+        Aproveite o que você já sabe de costura com moldes prontos e ferramentas para planejar suas peças.
       </p>
       <p style="color:#fef08a;font-weight:800;margin-bottom:26px;">
-        ⚠️ A oferta de R$ 27,00 com os 4 bônus grátis pode sair do ar a qualquer momento.
+        Kit completo por R$ 27,00, com os 4 bônus inclusos. <span class="checkout-fee">Total: R$ 27,99 com a taxa Cakto, sem adicionais.</span>
       </p>
-      <a href="#oferta" data-checkout="true" class="btn-cta" style="max-width:480px;font-size:1.12rem;">
+      <a href="https://pay.cakto.com.br/tdrek7a_1407715" data-checkout="true" class="btn-cta" style="max-width:480px;font-size:1.12rem;">
         ⚡ SIM, QUERO COMEÇAR AGORA!
       </a>
-      <p style="font-size:0.82rem;color:#94a3b8;margin-top:12px;">🔒 Vagas promocionais limitadas • Acesso vitalício • Garantia de 7 dias</p>
+      <p style="font-size:0.82rem;color:#94a3b8;margin-top:12px;">🔒 Acesso imediato • Produto digital • Garantia de 7 dias</p>
     </div>
   </section>
 
   <footer>
     <div class="container">
       <p><strong>Ateliê Moda Pet A4</strong> — Todos os direitos reservados © 2026</p>
-      <p>Este site não é afiliado ao Facebook ou à Meta Platforms, Inc. Os resultados dependem da dedicação e execução de cada pessoa.</p>
+      <p>Este site não é afiliado ao Facebook ou à Meta Platforms, Inc. O produto é digital. Resultados de vendas dependem de fatores como custos, preço, demanda e execução.</p>
+      <p>O e-mail de suporte é informado pela Cakto. A compra é processada no checkout da Cakto.</p>
+      <p>O Pixel da Meta mede visitas e cliques com sua autorização. A preferência é guardada neste navegador por até 180 dias. Os parâmetros de campanha do link são encaminhados à Cakto quando você abre o checkout.</p>
+      <div class="footer-links">
+        <a href="https://www.cakto.com.br/termo-de-compra-e-venda" target="_blank" rel="noopener noreferrer">Termos da Cakto</a>
+        <a href="https://www.cakto.com.br/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Privacidade da Cakto</a>
+        <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Privacidade da Meta</a>
+        <button id="cookiePreferences" type="button" aria-controls="cookieNotice" aria-expanded="false">Preferências de cookies</button>
+      </div>
     </div>
   </footer>
 
+  <div id="cookieNotice" class="cookie-notice" role="region" aria-label="Preferências de cookies de marketing" hidden>
+    <p>Usamos o Pixel da Meta para medir visitas e cliques dos anúncios, se você permitir. Você pode mudar sua escolha no rodapé.</p>
+    <div class="cookie-actions">
+      <button id="cookieReject" type="button">Recusar</button>
+      <button id="cookieAccept" type="button">Aceitar</button>
+    </div>
+  </div>
+
   <!-- LIGHTBOX MODAL FOR PDF PREVIEWS -->
-  <div id="previewModal" class="modal" onclick="closeModal(event)">
-    <div class="modal-inner" onclick="event.stopPropagation()">
-      <button type="button" class="modal-close" onclick="closeModal()">✕ Fechar</button>
-      <img id="modalImg" src="" alt="Preview ampliado do molde" />
+  <div id="previewModal" class="modal" role="dialog" aria-modal="true" aria-label="Visualização ampliada do molde" hidden>
+    <div class="modal-inner">
+      <button type="button" class="modal-close">✕ Fechar</button>
+      <img id="modalImg" alt="Preview ampliado do molde" />
     </div>
   </div>
 
   <script>
-    // FAQ Accordion
-    document.querySelectorAll('.faq-q').forEach(function(btn) {
+    // FAQ: native button keyboard handling and accessible state.
+    var faqButtons = Array.from(document.querySelectorAll('.faq-q'));
+    faqButtons.forEach(function(btn, index) {
+      var answer = btn.nextElementSibling;
+      var id = 'faq-answer-' + (index + 1);
+      answer.id = id;
+      answer.hidden = true;
+      btn.setAttribute('aria-controls', id);
+      btn.setAttribute('aria-expanded', 'false');
       btn.addEventListener('click', function() {
-        var item = btn.parentElement;
-        var wasOpen = item.classList.contains('open');
-        document.querySelectorAll('.faq-item').forEach(function(el) { el.classList.remove('open'); });
-        if (!wasOpen) item.classList.add('open');
+        var wasOpen = btn.getAttribute('aria-expanded') === 'true';
+        faqButtons.forEach(function(other) {
+          var open = other === btn && !wasOpen;
+          other.parentElement.classList.toggle('open', open);
+          other.setAttribute('aria-expanded', String(open));
+          other.nextElementSibling.hidden = !open;
+        });
       });
     });
 
-    // Lightbox Preview
-    function openModal(src) {
-      var m = document.getElementById('previewModal');
-      document.getElementById('modalImg').src = src;
-      m.classList.add('active');
-    }
-    function closeModal() {
-      document.getElementById('previewModal').classList.remove('active');
-    }
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') closeModal();
-    });
+    // Lightbox for PDF previews: keyboard, focus return, Escape, and outside click.
+    (function() {
+      var modal = document.getElementById('previewModal');
+      var image = document.getElementById('modalImg');
+      var closeButton = modal.querySelector('.modal-close');
+      var trigger = null;
+      function close() {
+        if (modal.hidden) return;
+        modal.classList.remove('active');
+        modal.hidden = true;
+        document.body.style.overflow = '';
+        if (trigger) trigger.focus();
+      }
+      document.querySelectorAll('[data-preview]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          trigger = btn;
+          image.src = btn.dataset.preview;
+          image.alt = btn.querySelector('img').alt;
+          modal.hidden = false;
+          modal.classList.add('active');
+          document.body.style.overflow = 'hidden';
+          closeButton.focus();
+        });
+      });
+      closeButton.addEventListener('click', close);
+      modal.addEventListener('click', function(e) { if (e.target === modal) close(); });
+      document.addEventListener('keydown', function(e) {
+        if (modal.hidden) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'Tab') { e.preventDefault(); closeButton.focus(); }
+      });
+    })();
 
-    // Cakto Checkout Redirect + Automatic UTM Forwarding + InitiateCheckout Event
+    // Interactive revenue / contribution simulator.
+    (function() {
+      if ((window.FUNNEL_CONFIG || {}).SHOW_SIMULATOR === false) {
+        document.getElementById('simulador').hidden = true;
+        return;
+      }
+      document.getElementById('simulador').hidden = false;
+      var price = document.getElementById('calcPrice');
+      var cost = document.getElementById('calcCost');
+      var units = document.getElementById('calcUnits');
+      var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+      function update() {
+        var p = Number(price.value), c = Number(cost.value), u = Number(units.value);
+        var balance = (p - c) * u || 0;
+        document.getElementById('outPrice').textContent = fmt.format(p);
+        document.getElementById('outCost').textContent = fmt.format(c);
+        document.getElementById('outUnits').textContent = String(u);
+        document.getElementById('calcRevenue').textContent = fmt.format(p * u);
+        document.getElementById('calcExpenses').textContent = fmt.format(c * u);
+        document.getElementById('calcBalance').textContent = fmt.format(balance);
+        document.getElementById('calcResult').classList.toggle('negative', balance < 0);
+      }
+      [price,cost,units].forEach(function(input) { input.addEventListener('input',update); });
+      update();
+    })();
+
+    // Preferência de marketing; a recusa não bloqueia o conteúdo ou a compra.
+    (function() {
+      var key = 'modapet_marketing_consent_v1';
+      var notice = document.getElementById('cookieNotice');
+      var preferences = document.getElementById('cookiePreferences');
+      var reject = document.getElementById('cookieReject');
+      var accept = document.getElementById('cookieAccept');
+      var openedFromFooter = false;
+      function show(open) {
+        notice.hidden = !open;
+        preferences.setAttribute('aria-expanded', String(open));
+      }
+      function choose(choice) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify({
+            choice:choice, expires:Date.now()+180*24*60*60*1000
+          }));
+        } catch(e) {}
+        if (choice === 'accepted') window.LANDING_TRACKING.allow();
+        else window.LANDING_TRACKING.deny();
+        show(false);
+        if (openedFromFooter) preferences.focus();
+        openedFromFooter = false;
+      }
+      var saved = null;
+      try { saved = JSON.parse(window.localStorage.getItem(key) || 'null'); } catch(e) {}
+      if (saved && saved.expires > Date.now() && (saved.choice === 'accepted' || saved.choice === 'rejected')) {
+        if (saved.choice === 'accepted') window.LANDING_TRACKING.allow();
+      } else {
+        show(true);
+      }
+      preferences.addEventListener('click',function() {
+        openedFromFooter = true;
+        show(true);
+        reject.focus();
+      });
+      reject.addEventListener('click',function(){ choose('rejected'); });
+      accept.addEventListener('click',function(){ choose('accepted'); });
+    })();
+
+    // Checkout & automatic forwarding of campaign tracking parameters.
     (function() {
       var cfg = window.FUNNEL_CONFIG || {};
-      var baseCheckout = cfg.CAKTO_CHECKOUT_URL || "";
-      var currentSearch = window.location.search;
-
       function buildCheckoutUrl() {
-        if (!baseCheckout || baseCheckout.indexOf("SEU-LINK-AQUI") !== -1) {
-          return null;
-        }
-        if (!currentSearch) return baseCheckout;
-        var sep = baseCheckout.indexOf("?") === -1 ? "?" : "&";
-        return baseCheckout + sep + currentSearch.replace(/^\?/, "");
+        try {
+          var target = new URL(cfg.CAKTO_CHECKOUT_URL);
+          if (target.protocol !== 'https:' || target.hostname !== 'pay.cakto.com.br' || target.pathname.indexOf('SEU-LINK-AQUI') !== -1 || target.pathname === '/') return null;
+          var params = new URLSearchParams(window.location.search);
+          params.forEach(function(value, key) {
+            if (/^(utm_[a-z0-9_]+|utmify_[a-z0-9_]+|fbclid|gclid|ttclid|msclkid|src|sck|xcod|ref|campaign_id|adset_id|ad_id|placement)$/i.test(key) && !target.searchParams.has(key)) target.searchParams.set(key, value);
+          });
+          return target.href;
+        } catch(e) { return null; }
       }
-
+      var target = buildCheckoutUrl();
       document.querySelectorAll('a[data-checkout="true"]').forEach(function(link) {
-        var finalUrl = buildCheckoutUrl();
-        if (finalUrl) {
-          link.setAttribute("href", finalUrl);
-        }
-        link.addEventListener("click", function(e) {
-          if (typeof fbq === "function") {
-            fbq("track", "InitiateCheckout", {
-              value: 27.00,
-              currency: "BRL",
-              content_name: "Kit Completo Moldes Moda Pet A4"
-            });
-          }
-          var target = buildCheckoutUrl();
-          if (!target) {
-            e.preventDefault();
-            alert("Configure seu link de checkout da Cakto na variável CAKTO_CHECKOUT_URL no topo do index.html antes de publicar!");
-          }
+        if (target) link.href = target;
+        link.addEventListener('click', function(e) {
+          if (!target) { e.preventDefault(); alert('Checkout temporariamente indisponível.'); return; }
+          window.LANDING_TRACKING.checkoutClick();
         });
       });
     })();
