@@ -1015,6 +1015,22 @@
     .prod-card { justify-content:flex-start; }
     .prod-card p, .bonus-card p { margin-bottom:0; }
     .bonus-card { padding:20px 18px; }
+    .bonus-stack { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .bonus-upcoming { border:1px dashed #5eead4; background:linear-gradient(140deg,#122c35,#111c33 65%); }
+    .bonus-status { display:inline-block; background:#123e42; color:#99f6e4; border:1px solid #28736d; padding:4px 8px; font-size:.68rem; line-height:1.45; font-weight:800; border-radius:999px; margin:0 0 10px 4px; vertical-align:baseline; }
+    .bonus-release-note { max-width:740px; margin:22px auto 0; text-align:center; color:#cbd5e1; line-height:1.55; font-size:.94rem; }
+    .bonus-release-note strong { color:#99f6e4; }
+    .author-card { grid-template-columns:180px minmax(0,1fr); }
+    .author-photo { width:100%; max-width:180px; margin:0 auto; text-align:center; }
+    .author-photo img { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; border:3px solid white; border-radius:14px; box-shadow:var(--shadow-sm); }
+    .author-photo figcaption { color:var(--text-muted); font-size:.7rem; margin-top:6px; line-height:1.35; }
+    .stack-list li .tag-upcoming { display:inline-block; flex-shrink:0; background:#fef3c7; color:#92400e; font-size:.74rem; font-weight:900; white-space:nowrap; padding:3px 8px; border-radius:6px; }
+    .offer-release-note { color:var(--text-muted); font-size:.84rem; margin:-8px 0 17px; line-height:1.5; }
+    @media(max-width:820px) {
+      .bonus-stack { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .author-card { grid-template-columns:minmax(0,1fr); }
+      .author-photo { max-width:170px; }
+    }
     .btn-cta { background:linear-gradient(180deg,#147b3c,#126c34); }
     .hero-visual img { animation:none; }
     .checkout-fee { color:#cbd5e1; font-size:.8rem; margin-top:9px; line-height:1.45; }
@@ -1120,7 +1136,7 @@
 
   <!-- TOP URGENCY BAR -->
   <div class="top-bar">
-    🔥 KIT COMPLETO + 4 BÔNUS • PAGAMENTO ÚNICO <span>R$ 27,00</span>
+    🔥 KIT + 6 BÔNUS (2 EM BREVE) • PAGAMENTO ÚNICO <span>R$ 27,00</span>
   </div>
 
   <!-- 1. HERO SECTION -->
@@ -1136,7 +1152,7 @@
         <p class="checkout-fee">+ R$ 0,99 de taxa Cakto (total: R$ 27,99 sem adicionais).</p>
         <div class="cta-sub">
           <span>🔒 Pagamento via Cakto</span>
-          <span>📩 Entrega Imediata no E-mail</span>
+          <span>📩 Kit atual no e-mail</span>
           <span>🛡️ Garantia de 7 Dias</span>
         </div>
       </div>
@@ -1155,9 +1171,26 @@
         <h2>ISSO SOA FAMILIAR PARA VOCÊ?</h2>
       </div>
       <div class="pain-list">
-        <div class="pain-item"><div class="pain-icon">✕</div><div>Tem uma máquina de costura em casa e quer aproveitar melhor o que já sabe fazer.</div></div>
-        <div class="pain-item"><div class="pain-icon">✕</div><div>Quer produzir novas peças para vender, mas perde tempo tentando criar moldes do zero.</div></div>
-        <div class="pain-item"><div class="pain-icon">✕</div><div>Não sabe quais tecidos usar, como escolher o tamanho ou quanto cobrar por cada peça.</div></div>
+        <div class="pain-item">
+          <div class="pain-icon">✕</div>
+          <div>Quer ganhar mais com a costura sem depender apenas de consertos e encomendas exaustivas.</div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon">✕</div>
+          <div>Você gostaria de gerar uma renda extra de verdade, mas não quer depender de horários rígidos ou de patrão.</div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon">✕</div>
+          <div>Você tem uma máquina de costura parada em casa — ou sabe o básico e ainda não está lucrando com isso.</div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon">✕</div>
+          <div>Você já viu várias ideias de negócio, mas a maioria exige investimento alto em ponto comercial, estoque ou máquinas industriais.</div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon">✕</div>
+          <div>Você sente que poderia empreender por conta própria, mas trava na hora de fazer modelagem ou não sabe por onde começar.</div>
+        </div>
       </div>
     </div>
   </section>
@@ -1372,7 +1405,7 @@
           <span class="preview-caption"><strong>Molde GG com encaixe das folhas</strong><span>🔍 Clique para ampliar</span></span>
         </button>
       </div>
-      <div class="section-cta"><a href="#oferta" class="btn-cta">⚡ QUERO OS MOLDES + OS 4 BÔNUS</a></div>
+      <div class="section-cta"><a href="#oferta" class="btn-cta">⚡ QUERO OS MOLDES + OS 6 BÔNUS</a></div>
     </div>
   </section>
 
@@ -1380,8 +1413,8 @@
   <section class="dark-bg">
     <div class="container">
       <div class="sec-header">
-        <h2>4 BÔNUS INCLUSOS NO KIT</h2>
-        <p>Além dos moldes de roupas e acessórios e do manual de impressão.</p>
+        <h2>6 BÔNUS INCLUSOS NO KIT</h2>
+        <p>4 disponíveis agora e 2 em desenvolvimento, sem custo extra.</p>
       </div>
 
       <div class="bonus-stack">
@@ -1416,8 +1449,27 @@
             <p>Confira como medir pescoço, tórax e costas e selecionar o tamanho.</p>
           </div>
         </div>
+
+        <div class="bonus-card bonus-upcoming">
+          <div>
+            <span class="bonus-pill">🎁 BÔNUS 5</span>
+            <span class="bonus-status">EM DESENVOLVIMENTO</span>
+            <h3>🐾 Kit Passeio & Segurança</h3>
+            <p>Moldes de peitoral estilo colete e porta-saquinho higiênico para confeccionar conjuntos de passeio.</p>
+          </div>
+        </div>
+
+        <div class="bonus-card bonus-upcoming">
+          <div>
+            <span class="bonus-pill">🎁 BÔNUS 6</span>
+            <span class="bonus-status">EM DESENVOLVIMENTO</span>
+            <h3>🎄 Kit Datas Comemorativas</h3>
+            <p>Moldes de gorro de Natal e gravata ou bandana temática para criar coleções de datas especiais.</p>
+          </div>
+        </div>
       </div>
 
+      <p class="bonus-release-note"><strong>Quem comprar hoje garante acesso aos 2 novos bônus, sem pagar nada a mais.</strong> Eles serão liberados quando estiverem prontos.</p>
       <div class="section-cta"><a href="#oferta" class="btn-cta">⚡ QUERO GARANTIR O KIT — R$ 27,00</a></div>
     </div>
   </section>
@@ -1426,10 +1478,10 @@
   <section>
     <div class="container">
       <div class="author-card">
-        <div class="author-monogram">
-          <span>✂️🐾</span>
-          <small>MODA PET A4</small>
-        </div>
+        <figure class="author-photo">
+          <img src="assets/atelie_costura_pet_v22.webp" alt="Mãos costurando uma bandana pet em máquina doméstica; imagem de referência gerada por IA" width="480" height="480" loading="lazy" decoding="async" />
+          <figcaption>Imagem ilustrativa de costura pet</figcaption>
+        </figure>
         <div>
           <span class="sec-tag">Quem preparou esse material?</span>
           <h2 style="font-size:1.55rem;font-weight:900;margin-bottom:10px;">Olá! Sou Camila Andrade, modelista apaixonada pelo universo pet.</h2>
@@ -1479,12 +1531,12 @@
     <div class="container">
       <div class="sec-header">
         <h2>GARANTA O KIT COMPLETO POR R$ 27,00</h2>
-        <p>11 PDFs com 126 páginas A4 + planilha de precificação. Pagamento único.</p>
+        <p>Receba 11 PDFs com 126 páginas A4 + planilha de precificação agora. Pagamento único.</p>
       </div>
 
       <div class="offer-card">
         <div class="offer-top">
-          <span class="pill">4 BÔNUS INCLUSOS</span>
+          <span class="pill">6 BÔNUS • 2 EM BREVE</span>
           <h2>Kit Completo Negócio da Moda Pet A4</h2>
         </div>
         <div class="offer-body">
@@ -1499,14 +1551,16 @@
             <li><span>🎁 <strong>Bônus 2:</strong> Gabarito e Plano de Corte das Camas (P, M, G)</span> <span class="tag-free">GRÁTIS</span></li>
             <li><span>🎁 <strong>Bônus 3:</strong> Guia de Tecidos, Aviamentos & Rendimento</span> <span class="tag-free">GRÁTIS</span></li>
             <li><span>🎁 <strong>Bônus 4:</strong> Guia Oficial de Medidas & Grade PP ao GG</span> <span class="tag-free">GRÁTIS</span></li>
-
+            <li><span>🎁 <strong>Bônus 5:</strong> Kit Passeio & Segurança (Peitoral Colete + Porta-Saquinho Higiênico)</span> <span class="tag-upcoming">EM BREVE</span></li>
+            <li><span>🎁 <strong>Bônus 6:</strong> Kit Datas Comemorativas (Gorro de Natal + Gravata/Bandana Temática)</span> <span class="tag-upcoming">EM BREVE</span></li>
           </ul>
+          <p class="offer-release-note">Os bônus 5 e 6 estão em desenvolvimento. Seu acesso a eles está incluído na compra, assim que forem liberados.</p>
 
           <div class="price-box">
             <div class="price-anchor">36 variações ao todo (incluindo camas)</div>
             <div class="price-main"><small>Por apenas</small> R$ 27,00</div>
             <p class="checkout-fee">Total no checkout: <strong>R$ 27,99</strong> (inclui R$ 0,99 de taxa Cakto, sem adicionais).</p>
-            <div class="discount-badge">🔥 4 BÔNUS INCLUSOS • PAGAMENTO ÚNICO</div>
+            <div class="discount-badge">🔥 6 BÔNUS (2 EM BREVE) • PAGAMENTO ÚNICO</div>
           </div>
 
           <a href="https://pay.cakto.com.br/tdrek7a_1407715" data-checkout="true" class="btn-cta" style="max-width:100%;font-size:1.14rem;">
@@ -1515,7 +1569,7 @@
 
           <div class="offer-trust">
             <span>🔒 Pagamento via Cakto</span>
-            <span>✅ Acesso Imediato</span>
+            <span>✅ Acesso imediato ao kit atual</span>
             <span>💳 Pix ou Cartão</span>
           </div>
         </div>
@@ -1563,7 +1617,7 @@
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button">Quando e como recebo o acesso ao material? <span class="arrow">▼</span></button>
-          <div class="faq-a">Após a confirmação do pagamento, o acesso ao material digital é enviado por e-mail: 11 PDFs e a planilha Excel. Baixe e guarde os arquivos.</div>
+          <div class="faq-a">Após a confirmação do pagamento, o acesso ao material digital é enviado por e-mail: 11 PDFs e a planilha Excel, incluindo os 4 bônus disponíveis. Os bônus 5 e 6 serão disponibilizados quando estiverem prontos, sem custo adicional para quem comprar agora. Baixe e guarde os arquivos.</div>
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button">Funciona mesmo se eu nunca vendi nada antes? <span class="arrow">▼</span></button>
@@ -1591,7 +1645,7 @@
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button">O pagamento é único ou mensal? <span class="arrow">▼</span></button>
-          <div class="faq-a">O kit custa R$ 27,00, com os quatro bônus, em pagamento único. A Cakto acrescenta R$ 0,99 de taxa de serviço: total de R$ 27,99 sem adicionais opcionais.</div>
+          <div class="faq-a">O kit custa R$ 27,00, em pagamento único, com os 4 bônus disponíveis e acesso aos 2 futuros bônus sem custo extra. A Cakto acrescenta R$ 0,99 de taxa de serviço: total de R$ 27,99 sem adicionais opcionais.</div>
         </div>
       </div>
     </div>
@@ -1605,12 +1659,12 @@
         Aproveite o que você já sabe de costura com moldes prontos e ferramentas para planejar suas peças.
       </p>
       <p style="color:#fef08a;font-weight:800;margin-bottom:26px;">
-        Kit completo por R$ 27,00, com os 4 bônus inclusos. <span class="checkout-fee">Total: R$ 27,99 com a taxa Cakto, sem adicionais.</span>
+        Kit completo por R$ 27,00, com 6 bônus incluídos (2 em breve). <span class="checkout-fee">Total: R$ 27,99 com a taxa Cakto, sem adicionais.</span>
       </p>
       <a href="https://pay.cakto.com.br/tdrek7a_1407715" data-checkout="true" class="btn-cta" style="max-width:480px;font-size:1.12rem;">
         ⚡ SIM, QUERO COMEÇAR AGORA!
       </a>
-      <p style="font-size:0.82rem;color:#94a3b8;margin-top:12px;">🔒 Acesso imediato • Produto digital • Garantia de 7 dias</p>
+      <p style="font-size:0.82rem;color:#94a3b8;margin-top:12px;">🔒 Acesso imediato ao kit atual • Produto digital • Garantia de 7 dias</p>
     </div>
   </section>
 

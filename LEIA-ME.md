@@ -1,4 +1,4 @@
-# Negócio da Moda Pet A4 — versão 2.1 (configuração de produção)
+# Negócio da Moda Pet A4 — versão 2.3 (novos bônus de costura)
 
 Página estática em português do Brasil, sem dependências de sistema de build. Revisada a partir da versão 1.1 brasileira; a versão original continua separada.
 
@@ -8,7 +8,17 @@ Página estática em português do Brasil, sem dependências de sistema de build
 2. Importe na Vercel como site estático (framework **Other**, sem comando de build). A página inicial é `index.html`.
 3. Abra a prévia publicada em seu celular e computador; confira imagens, respostas do FAQ e todos os botões antes de anunciar.
 
+## Mudanças da versão 2.2 e 2.3
+
+- Restaurados integralmente os cinco pontos de dor da versão brasileira original, mantendo o restante da copy enxuta.
+- A apresentação de Camila Andrade usa a imagem `assets/atelie_costura_pet_v22.webp`, gerada com IA para ilustrar a atividade de costura, sem mostrar um rosto e sem representar Camila. A legenda esclarece a função ilustrativa.
+- Dois bônus futuros foram anunciados conforme a escolha final do usuário: **Kit Passeio & Segurança** (Peitoral Colete + Porta-Saquinho Higiênico) e **Kit Datas Comemorativas** (Gorro de Natal + Gravata/Bandana Temática). Como o order bump já oferece um peitoral e uma guia, produza um peitoral estilo colete efetivamente distinto, sem confundir os dois materiais. Antes de liberar moldes de peitorais, verifique caimento, resistência e fixações das peças confeccionadas; não prometa proteção contra lesões ou desempenho de vendas sem testes ou dados.
+- Oferta, cartões, FAQ, barra e CTA revisados para informar que quatro bônus estão disponíveis imediatamente e dois estão em desenvolvimento, sem custo adicional quando disponibilizados. O pacote de 11 PDFs e 126 páginas + planilha não mudou. Os novos bônus ainda precisam ser produzidos e entregues a quem comprar enquanto a promessa estiver publicada. Não há prazo artificial nem data de lançamento inventada.
+- Checkout, preço, rastreamento, imagens de catálogo, depoimentos, manual, garantias e demais seções preservados.
+
 ## Antes de anunciar
+
+- Combine internamente uma data realista para finalizar os dois novos bônus e um processo de liberação que contemple as compradoras anteriores (por exemplo, atualizar a pasta de entrega e avisá-las por e-mail). Atualize os cards e o FAQ quando os materiais forem disponibilizados. Não anuncie os novos bônus como disponíveis enquanto não estiverem prontos.
 
 - Substitua o arquivo entregue às clientes pelo kit corrigido de **11 PDFs, 126 páginas A4, planilha Excel e leia-me**. A oferta informa 36 variações por tamanho, incluindo 3 tamanhos do gabarito/plano de corte de camas; 33 correspondem às categorias de roupas e acessórios.
 - O checkout principal informado é `https://pay.cakto.com.br/tdrek7a_1407715`. O checkout foi aberto em 16/12/2026: produto e idioma corretos, valor base de **R$ 27,00** e **R$ 0,99 de taxa de serviço da Cakto**, total de **R$ 27,99** sem adicionais. A página informa a taxa. O order bump Aconchego & Passeio Pet em A4 (4 Moldes Inéditos + 12 Tags) é opcional e permanece somente na Cakto, pelo preço confirmado de R$ 12,90. Na verificação anterior, a descrição do bump mencionava R$ 14,90: alinhe esse texto na Cakto. Nenhuma compra foi realizada e nenhuma configuração da Cakto foi alterada. Se a taxa mudar, atualize os avisos na página.
@@ -19,11 +29,11 @@ Página estática em português do Brasil, sem dependências de sistema de build
 - Após publicar, teste no Gerenciador de Eventos da Meta: abra a página, recuse cookies e confirme ausência de eventos Meta na landing; em seguida, permita cookies e confirme um PageView; clique no checkout e valide CheckoutClick, InitiateCheckout (se configurado na Cakto) e, com uma compra legítima de teste, Purchase e atribuição na UTMify. O funcionamento de serviços externos e a deduplicação na integração não podem ser comprovados apenas pelo código da página.
 - A calculadora continua disponível como opção de teste. Por padrão, `SHOW_SIMULATOR: false`; para exibi-la, altere para `true`.
 
-## Alterações da versão 2 mantidas na versão 2.1
+## Alterações anteriores mantidas na versão 2.3
 
 ### Oferta e copy
-- Preservadas a identidade visual azul-escura/verde, a proposta comercial de moda pet, as cinco chamadas para ação, o preço de R$ 27,00, os quatro bônus, a garantia de 7 dias, a apresentação de Camila Andrade e as quatro conversas reais (mensagens inalteradas).
-- Reduzidos os trechos de dor, relatos de mercado, benefícios repetidos, títulos decorativos e textos da oferta. A calculadora foi desativada por padrão.
+- Preservadas a identidade visual azul-escura/verde, a proposta comercial de moda pet, as cinco chamadas para ação, o preço de R$ 27,00, os quatro bônus disponíveis, a garantia de 7 dias, a apresentação de Camila Andrade e as quatro conversas reais (mensagens inalteradas).
+- Reduzidos os relatos de mercado, benefícios repetidos, títulos decorativos e textos da oferta. A calculadora foi desativada por padrão.
 - FAQ esclarece a experiência básica de costura necessária (sem necessidade de experiência profissional ou modelagem). O material não é um curso do zero. Inclui a explicação sobre montagem das folhas A4 e sobre o plano de corte das camas.
 - Evitadas afirmações de lucro garantido, resultados universais, escassez ou acesso vitalício não confirmado. O kit é digital; as clientes baixam e guardam os arquivos.
 
@@ -37,7 +47,7 @@ Página estática em português do Brasil, sem dependências de sistema de build
 
 - Contagem das páginas confirmada diretamente no kit corrigido. Verificação de correspondência da oferta, grades, fotos de referência, 11 PDFs e 126 páginas.
 - HTML analisado sem erros de parsing. Referências locais, prévias, IDs, âncoras e links de checkout conferidos. JavaScript validado por Node.js e testado em DOM simulado: FAQ (11 perguntas), lightbox (6 imagens, fechamento e teclado), calculadora ativada/desativada e casos positivo, negativo e zero, parâmetros de campanha, preferências de marketing, PageView e CheckoutClick, sem disparo de InitiateCheckout/Purchase pela landing.
-- Regras responsivas revisadas: cards de catálogo em linha imagem/texto no celular, duas colunas de prévias em telas pequenas, grades de benefícios e bônus adaptáveis. Contraste do CTA verde melhorado. O Chrome local não estava operacional; não foi possível realizar uma inspeção final em navegador real neste ambiente. A validação visual da página publicada em mobile/desktop e dos eventos reais do pixel ainda é necessária. O destino real do checkout foi conferido separadamente, sem transação.
+- Regras responsivas revisadas: cards de catálogo em linha imagem/texto no celular, duas colunas de prévias em telas pequenas, grades de benefícios e bônus adaptáveis. Contraste do CTA verde melhorado. O Chrome local não estava operacional; não foi possível realizar uma inspeção final em navegador real neste ambiente. A versão 2.1 foi verificada em desktop no site publicado, incluindo funcionamento de CTAs, FAQ, prévias, carregamento da biblioteca Meta após consentimento e encaminhamento de UTMs. A nova versão 2.3 requer republicação e revisão visual em desktop e celular, além da confirmação dos eventos recebidos pela Meta. O destino real do checkout foi conferido separadamente, sem transação.
 - O teste de caimento das peças físicas deve ser realizado pela responsável pelo material. A página não promete um resultado físico específico nem vendas garantidas.
 
 ## Recomendação de teste
